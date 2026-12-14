@@ -5,35 +5,37 @@ import Projects from './Projects';
 import { PROJECTS } from '../data/projects';
 
 describe('Projects component', () => {
-    it('renders every project from the data file with its screenshot', () => {
+    it('shows each featured project with its screenshot', () => {
         render(<Projects />);
 
-        PROJECTS.forEach((project) => {
+        const featured = PROJECTS.filter((project) => project.featured);
+        expect(featured.length).toBeGreaterThan(0);
+        featured.forEach((project) => {
             expect(screen.getByRole('heading', { name: project.title })).toBeInTheDocument();
-            expect(screen.getByAltText(`${project.title} Screenshot`)).toHaveAttribute('src', project.image);
+            expect(screen.getByAltText(`${project.title} screenshot`)).toHaveAttribute('src', project.image);
         });
     });
 
-    it('shows a live link only for projects that have one', () => {
+    it('lists the other projects on one line each, without screenshots', () => {
         render(<Projects />);
 
-        const withLive = PROJECTS.filter((project) => project.live);
-        expect(screen.getAllByRole('link', { name: /^Live Experience:/ })).toHaveLength(withLive.length);
-        expect(screen.getByRole('link', { name: 'Live Experience: Kodemy' })).toHaveAttribute('href', 'https://kodemy.chandanpathak.me/');
+        PROJECTS.filter((project) => !project.featured).forEach((project) => {
+            expect(screen.getByRole('link', { name: `${project.title}: ${project.links[0].label}` })).toHaveAttribute('href', project.links[0].href);
+            expect(screen.queryByAltText(`${project.title} screenshot`)).toBeNull();
+        });
     });
 
-    it('shows frontend and backend code links for projects split across two repos', () => {
+    it('gives projects split across two repos a link to each', () => {
         render(<Projects />);
 
-        expect(screen.getByRole('link', { name: 'Frontend Code: KodCart' })).toHaveAttribute('href', 'https://github.com/chandan2909/kodcart-frontend');
-        expect(screen.getByRole('link', { name: 'Backend Code: KodCart' })).toHaveAttribute('href', 'https://github.com/chandan2909/kodcart-backend');
-        expect(screen.getByRole('link', { name: 'Source Code: KodBank' })).toBeInTheDocument();
-        expect(screen.queryByRole('link', { name: 'Backend Code: KodBank' })).toBeNull();
+        expect(screen.getByRole('link', { name: 'Frontend: KodCart' })).toHaveAttribute('href', 'https://github.com/chandan2909/kodcart-frontend');
+        expect(screen.getByRole('link', { name: 'Backend: KodCart' })).toHaveAttribute('href', 'https://github.com/chandan2909/kodcart-backend');
+        expect(screen.getByRole('link', { name: 'Live site: Kodemy' })).toHaveAttribute('href', 'https://kodemy.chandanpathak.me/');
     });
 
     it('points no project at the retired chandanpathak.dev domain', () => {
         PROJECTS.forEach((project) => {
-            expect(project.live).not.toMatch(/chandanpathak\.dev/);
+            project.links.forEach((link) => expect(link.href).not.toMatch(/chandanpathak\.dev/));
         });
     });
 });

@@ -2,418 +2,91 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --page: #FAFAF9;
+  --field: #FFFFFF;
+  --ink: #1C1B19;
+  --body: #44413C;
+  --muted: #57534E;
+  --faint: #6B6862;
+  --line: #E7E5E4;
+  --line-strong: #D6D3CE;
+  --link: #1F4FBF;
+  --link-hover: #163A8C;
+  --ok: #2F855A;
+  color-scheme: light;
+}
+
+.dark {
+  --page: #151514;
+  --field: #1F1E1C;
+  --ink: #ECEAE6;
+  --body: #C9C5BD;
+  --muted: #A8A49C;
+  --faint: #9C988F;
+  --line: #2B2A27;
+  --line-strong: #3A3835;
+  --link: #8DB1FF;
+  --link-hover: #B5CDFF;
+  --ok: #4CAF7A;
+  color-scheme: dark;
+}
+
 @layer base {
-  h1, h2, h3, h4, h5, h6 {
-    font-family: theme('fontFamily.display');
+  html {
+    scroll-behavior: smooth;
+    /* Keeps section headings clear of the sticky header */
+    scroll-padding-top: 5rem;
   }
 
-  /* Keyboard focus ring. In the base layer so form fields can opt out with outline-none. */
+  body {
+    @apply bg-page text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--ink);
+    color: var(--page);
+  }
+
+  /* Keyboard focus ring. Form fields draw their own. */
   :focus-visible {
-    outline: 2px solid currentColor;
+    outline: 2px solid var(--link);
     outline-offset: 2px;
   }
 }
 
-/* ─── Glass panels ───────────────────────────────── */
 @layer components {
-  .glass {
-    background-color: var(--glass-bg);
-    -webkit-backdrop-filter: blur(18px) saturate(160%);
-    backdrop-filter: blur(18px) saturate(160%);
-    border: 1px solid var(--glass-border);
-    box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+  .link {
+    @apply text-link underline-offset-4 hover:text-link-hover hover:underline;
   }
 
-  .glass-interactive:hover {
-    background-color: var(--glass-bg-hover);
-    box-shadow: var(--glass-shadow-hover), inset 0 1px 0 var(--glass-highlight);
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center rounded-md px-5 text-[15px] font-medium transition-colors duration-150;
   }
 
-  .glass-menu {
-    background-color: var(--glass-menu-bg);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
-    backdrop-filter: blur(24px) saturate(180%);
-    border: 1px solid var(--glass-border);
-    box-shadow: var(--glass-shadow-hover), inset 0 1px 0 var(--glass-highlight);
+  .btn-primary {
+    @apply btn bg-ink text-page hover:opacity-90;
   }
 
-  /* Solid panels for browsers without blur and people who ask for less transparency */
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .glass, .glass-interactive:hover, .glass-menu {
-      background-color: var(--glass-solid);
-    }
+  .btn-secondary {
+    @apply btn border border-line-strong bg-field text-ink hover:border-faint;
   }
-  @media (prefers-reduced-transparency: reduce) {
-    .glass, .glass-interactive:hover, .glass-menu {
-      background-color: var(--glass-solid);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
+
+  .input {
+    @apply w-full rounded-md border border-line-strong bg-field px-3 text-[15px] text-ink transition-colors duration-150;
+    @apply hover:border-faint focus:border-link focus:outline-none focus:ring-1 focus:ring-link;
   }
 }
 
-/* Glass colours — adapt to dark mode */
-:root {
-  --glass-bg: rgba(251, 247, 235, 0.6);
-  --glass-bg-hover: rgba(252, 249, 240, 0.75);
-  --glass-bar-bg: rgba(251, 247, 235, 0.78);
-  --glass-menu-bg: rgba(251, 247, 235, 0.88);
-  --glass-solid: #FBF7EB;
-  --glass-border: rgba(255, 255, 255, 0.55);
-  --glass-highlight: rgba(255, 255, 255, 0.6);
-  --glass-shadow: 0 8px 28px rgba(45, 42, 38, 0.08);
-  --glass-shadow-hover: 0 14px 40px rgba(45, 42, 38, 0.14);
-  --wash-1: rgba(246, 238, 218, 0.9);
-  --wash-2: rgba(250, 243, 227, 0.8);
-  --wash-3: rgba(244, 236, 214, 0.85);
-}
-.dark {
-  --glass-bg: rgba(41, 37, 36, 0.6);
-  --glass-bg-hover: rgba(51, 47, 45, 0.7);
-  --glass-bar-bg: rgba(28, 25, 23, 0.72);
-  --glass-menu-bg: rgba(28, 25, 23, 0.85);
-  --glass-solid: #292524;
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --glass-highlight: rgba(255, 255, 255, 0.08);
-  --glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
-  --glass-shadow-hover: 0 14px 40px rgba(0, 0, 0, 0.45);
-  --wash-1: rgba(96, 130, 180, 0.20);
-  --wash-2: rgba(180, 130, 80, 0.14);
-  --wash-3: rgba(110, 140, 120, 0.12);
-}
-
-/* Glisse navbar: keeps the library's motion and refraction, with this site's glass, type and colours.
-   The stronger blur and fill matter: page text passes behind the bar, and Glisse's 3px blur leaves it readable through the labels. */
-.site-nav {
-  --lg-glass: var(--glass-bar-bg);
-  --lg-blur: 24px;
-  --lg-foreground: #000;
-  --lg-muted: #374151;
-  --nav-tab-width: 56px;
-}
-.dark .site-nav {
-  --lg-foreground: #fff;
-  --lg-muted: #d1d5db;
-}
-@media (min-width: 360px) {
-  .site-nav { --nav-tab-width: 62px; }
-}
-@media (min-width: 420px) {
-  .site-nav { --nav-tab-width: 72px; }
-}
-@media (min-width: 1024px) {
-  .site-nav { --nav-tab-width: 104px; }
-}
-.site-nav .lg-glass,
-.site-nav .lg-glass[data-rim] {
-  box-shadow: var(--glass-shadow-hover);
-}
-/* Plain blur at rest: Glisse's displacement filter halved the frame rate (144 to 70fps), for a bend
-   that a 24px blur hides anyway. The lens still refracts while a tab is pressed or dragged. */
-.site-nav > .lg-glass,
-.site-nav .lg-tab-bar-glass {
-  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.5);
-  backdrop-filter: blur(var(--lg-blur)) saturate(1.5);
-}
-.site-nav .lg-tab-bar,
-.site-nav .lg-tab-bar[data-icons] {
-  --lg-tab-width: var(--nav-tab-width);
-  --lg-tab-selected: var(--lg-foreground);
-}
-.site-nav .lg-tab-bar {
-  --lg-tab-height: 40px;
-}
-.site-nav .lg-tab-bar[data-icons] {
-  --lg-tab-height: 52px;
-}
-.site-nav .lg-tab-bar :is(.lg-tab, .lg-tab-copy) {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-.site-nav .lg-tab-bar[data-icons] :is(.lg-tab, .lg-tab-copy) {
-  font-size: 10px;
-  letter-spacing: 0;
-}
-@media (min-width: 360px) {
-  .site-nav .lg-tab-bar[data-icons] :is(.lg-tab, .lg-tab-copy) { font-size: 11px; }
-}
-.site-nav .lg-tab-bar[data-icons] .lg-tab {
-  color: var(--lg-muted);
-}
-.site-nav .lg-tab-icon > svg {
-  width: 20px;
-  height: 20px;
-}
-/* Lines the About menu up with the About tab, second in the bar after its 4px inset */
-.site-nav-menu {
-  left: calc(4px + var(--nav-tab-width));
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .site-nav { --lg-glass: var(--glass-solid); }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .site-nav { --lg-glass: var(--glass-solid); }
-  .site-nav .lg-glass {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-
-/* Soft colour washes behind the page: blurred glass needs something to pick up */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(50vmax 50vmax at 10% 15%, var(--wash-1), transparent 70%),
-    radial-gradient(45vmax 45vmax at 90% 35%, var(--wash-2), transparent 70%),
-    radial-gradient(50vmax 50vmax at 40% 100%, var(--wash-3), transparent 70%);
-}
-
-/* Smooth scrolling and fixed navbar offset (desktop top navbar) */
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
-}
-
-/* Performance optimizations */
-* {
-  box-sizing: border-box;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-}
-
-/* Reduce animations for users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
   }
-
-  html {
-    scroll-behavior: auto !important;
-  }
-
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-}
-
-body {
-  @apply text-[#2D2A26] dark:bg-dark-100 dark:text-gray-100;
-  background-color: #F5EFE1;
-  background-image: linear-gradient(to right, #E4DCC4 1px, transparent 1px);
-  background-size: 30px 100%;
-  overflow-x: hidden;
-  font-family:
-    "Instrument Sans",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
-}
-
-.dark body {
-  background-image: linear-gradient(to right, #44403C 1px, transparent 1px);
-}
-
-::selection {
-  background-color: #2D2A26;
-  color: #FAF8F5;
-}
-
-/* Navbar Scrolled State */
-.nav-scrolled {
-  padding-top: 0.5rem !important;
-  padding-bottom: 0.5rem !important;
-  @apply bg-surface/90 dark:bg-dark-100/90;
-  backdrop-filter: blur(8px);
-}
-
-/* Original custom classes */
-.btn-primary {
-  padding: 0.5rem 1.5rem;
-  background-color: #1f2937;
-  color: white;
-  border-radius: 9999px;
-  font-weight: 600;
-  border: none;
-  cursor: pointer;
-  text-align: center;
-  display: inline-block;
-  min-width: 100px;
-  transition: background-color 0.2s ease-in-out;
-  text-decoration: none;
-}
-
-.btn-secondary {
-  padding: 0.5rem 1.5rem;
-  background-color: transparent;
-  color: #1f2937;
-  border: 2px solid #1f2937;
-  border-radius: 9999px;
-  font-weight: 600;
-  cursor: pointer;
-  text-align: center;
-  display: inline-block;
-  min-width: 175px;
-  transition: all 0.2s ease-in-out;
-  text-decoration: none;
-}
-
-/* ─── Scroll Reveal Animations ──────────────────────── */
-
-/* Base reveal — invisible until triggered */
-.reveal {
-  opacity: 0;
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Directions */
-.reveal-up        { transform: translateY(48px); }
-.reveal-down      { transform: translateY(-48px); }
-.reveal-left      { transform: translateX(-60px); }
-.reveal-right     { transform: translateX(60px); }
-.reveal-scale     { transform: scale(0.88); }
-.reveal-fade      { transform: none; }
-
-/* Visible state — all directions land here */
-.reveal.is-visible {
-  opacity: 1;
-  transform: none !important;
-}
-
-/* Stagger delays */
-.reveal-delay-100 { transition-delay: 0.10s; }
-.reveal-delay-150 { transition-delay: 0.15s; }
-.reveal-delay-200 { transition-delay: 0.20s; }
-.reveal-delay-250 { transition-delay: 0.25s; }
-.reveal-delay-300 { transition-delay: 0.30s; }
-.reveal-delay-400 { transition-delay: 0.40s; }
-.reveal-delay-500 { transition-delay: 0.50s; }
-.reveal-delay-600 { transition-delay: 0.60s; }
-.reveal-delay-700 { transition-delay: 0.70s; }
-.reveal-delay-800 { transition-delay: 0.80s; }
-
-/* Legacy animate-on-scroll compat */
-.animate-on-scroll {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: all 0.6s ease-out;
-}
-.animate-on-scroll.animate-in {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-
-/* Turnstile Gate Specifics */
-#turnstile-gate {
-  transition: opacity 0.5s ease-out;
-}
-
-/* Profiles and project images */
-.profile-img {
-  width: 250px;
-  height: 250px;
-  object-fit: cover;
-}
-
-.card-img-container {
-  width: 100%;
-  height: 400px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-/* Admin panel toast animation */
-@keyframes slide-in {
-  from {
-    transform: translateX(100%);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-.animate-slide-in {
-  animation: slide-in 0.3s ease-out;
-}
-
-/* ─── Page Transitions ───────────────────────────── */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeOut {
-  from { opacity: 1; transform: translateY(0); }
-  to   { opacity: 0; transform: translateY(-8px); }
-}
-
-.page-transition.fadeIn {
-  animation: fadeIn 0.3s ease-out forwards;
-}
-
-.page-transition.fadeOut {
-  animation: fadeOut 0.2s ease-in forwards;
-}
-
-
-/* ─── Skill progress ring ────────────────────────── */
-.skill-ring-track {
-  stroke: #E8E4DF;
-}
-.dark .skill-ring-track {
-  stroke: #44403C;
-}
-.skill-ring-fill {
-  stroke: #2D2A26;
-  stroke-linecap: round;
-  transition: stroke-dashoffset 1s ease-out;
-}
-.dark .skill-ring-fill {
-  stroke: #F0EDE8;
-}
-
-/* ─── Custom Scrollbar ───────────────────────────── */
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: #EEE7D3;
-}
-.dark ::-webkit-scrollbar-track {
-  background: #1C1917;
-}
-::-webkit-scrollbar-thumb {
-  background: #A8A29E;
-  border-radius: 5px;
-}
-.dark ::-webkit-scrollbar-thumb {
-  background: #78716C;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #78716C;
-}
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: #A8A29E;
 }

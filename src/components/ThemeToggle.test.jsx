@@ -9,36 +9,27 @@ describe('ThemeToggle component', () => {
         document.documentElement.classList.remove('dark');
     });
 
-    it('renders theme toggle button', () => {
+    it('switches between light and dark and remembers the choice', async () => {
         render(<ThemeToggle />);
-        const btn = screen.getByRole('button', { name: /toggle theme/i });
-        expect(btn).toBeInTheDocument();
-    });
 
-    it('toggles theme between light and dark on click', () => {
-        render(<ThemeToggle />);
-        const btn = screen.getByRole('button', { name: /toggle theme/i });
-
-        // Initial click to switch to dark
-        fireEvent.click(btn);
+        fireEvent.click(screen.getByRole('button', { name: /switch to dark theme/i }));
         expect(document.documentElement.classList.contains('dark')).toBe(true);
         expect(localStorage.getItem('theme')).toBe('dark');
 
-        // Click again to switch to light
-        fireEvent.click(btn);
+        fireEvent.click(await screen.findByRole('button', { name: /switch to light theme/i }));
         expect(document.documentElement.classList.contains('dark')).toBe(false);
         expect(localStorage.getItem('theme')).toBe('light');
     });
 
-    it('keeps the desktop and mobile toggles in sync', async () => {
+    it('keeps the header and mobile toggles in sync', async () => {
         render(<><ThemeToggle /><ThemeToggle /></>);
-        const [first, second] = screen.getAllByRole('button', { name: /toggle theme/i });
+        const [first] = screen.getAllByRole('button', { name: /switch to dark theme/i });
 
         fireEvent.click(first);
-        await waitFor(() => expect(second.className).toContain('text-yellow-300'));
+        await waitFor(() => expect(screen.getAllByRole('button', { name: /switch to light theme/i })).toHaveLength(2));
 
         // The other toggle must switch back on a single click, not need two
-        fireEvent.click(second);
+        fireEvent.click(screen.getAllByRole('button', { name: /switch to light theme/i })[1]);
         expect(document.documentElement.classList.contains('dark')).toBe(false);
     });
 });

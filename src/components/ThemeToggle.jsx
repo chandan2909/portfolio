@@ -1,9 +1,8 @@
 import React from 'react';
-import { Sun, Moon } from 'lucide-react';
 import { useDarkMode } from '../hooks/useDarkMode';
 
 // The saved or system theme is applied by the inline script in index.html, before first paint.
-const ThemeToggle = ({ className = "" }) => {
+const ThemeToggle = ({ className = '' }) => {
     const isDark = useDarkMode();
 
     const toggleTheme = () => {
@@ -14,14 +13,21 @@ const ThemeToggle = ({ className = "" }) => {
 
     return (
         <button
+            type="button"
             onClick={toggleTheme}
-            className={`p-2 rounded-full transition-all duration-300 ${className} ${isDark
-                    ? 'bg-dark-200 text-yellow-300 hover:bg-dark-300 shadow-sm'
-                    : 'bg-gray-100 text-gray-800 hover:bg-gray-200 shadow-sm'
-                }`}
-            aria-label="Toggle Theme"
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            className={`flex h-11 w-11 items-center justify-center rounded-md border border-line bg-field text-ink transition-colors duration-150 hover:border-line-strong md:h-9 md:w-9 ${className}`}
         >
-            {isDark ? <Sun size={18} fill="currentColor" /> : <Moon size={18} fill="currentColor" />}
+            {isDark ? (
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                </svg>
+            ) : (
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+                </svg>
+            )}
         </button>
     );
 };

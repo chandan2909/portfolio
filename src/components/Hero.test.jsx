@@ -4,18 +4,12 @@ import { describe, it, expect } from 'vitest';
 import Hero from './Hero';
 
 describe('Hero component', () => {
-    it('renders hero title and call to action buttons', () => {
+    it('renders the headline and calls to action', () => {
         render(<Hero />);
 
-        expect(screen.getByRole('heading', { level: 1, name: /Chandan/i })).toBeInTheDocument();
-        expect(screen.getByRole('link', { name: /resume/i })).toHaveAttribute('href', 'https://chandanpathak.me/resume');
-        expect(screen.getByRole('link', { name: /contact/i })).toBeInTheDocument();
-    });
-
-    it('renders the code window with a label for screen readers', () => {
-        render(<Hero />);
-
-        expect(screen.getByRole('figure', { name: /spring boot controller/i })).toBeInTheDocument();
-        expect(screen.getByText('ProfileController.java')).toBeInTheDocument();
+        expect(screen.getByRole('heading', { level: 1, name: /backend developer/i })).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: /résumé/i })).toHaveAttribute('href', 'https://chandanpathak.me/resume');
+        expect(screen.getByRole('link', { name: /get in touch/i })).toHaveAttribute('href', '#contact');
+        expect(screen.getByRole('link', { name: /github/i })).toHaveAttribute('href', 'https://github.com/chandan2909');
     });
 });

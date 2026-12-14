@@ -1,52 +1,59 @@
 // Projects shown on the site, in this order.
-// image: a file in public/assets (a 1200x630 PNG fills the card best).
-// live: leave empty for projects without a live site. featured: true adds a "Featured" badge.
-// githubBackend: optional second repo; the card then shows "Frontend Code" and "Backend Code".
+// featured: true gives the project a screenshot and a full write-up; the rest are listed in one line each under "Also".
+// image: a file in public/assets (a 1200x630 PNG fills the frame best). Only featured projects show it.
+// links: shown in this order. Leave out a live link for projects without a live site.
 export const PROJECTS = [
     {
         id: 'kodbank',
         title: 'KodBank',
-        description: 'A full-stack bank management system with secure card and PIN login, using BCrypt password hashing, OTP verification and a 3-attempt lockout through Spring Security and JWT. Includes role-based access with an admin panel, deposits, withdrawals and fund transfers with a full audit trail, PDF account statements, and account freeze and unfreeze. It grew out of my MCA final-year ATM Management System.',
+        featured: true,
+        description: 'Bank management system with card and PIN login, BCrypt hashing, OTP verification and a three-attempt lockout via Spring Security and JWT. Role-based admin panel, transfers with a full audit trail, PDF statements and account freeze.',
         image: '/assets/projects/kodbank.png',
-        github: 'https://github.com/chandan2909/kodbank',
-        live: '',
-        tags: ['React', 'Spring Boot', 'Spring Security', 'JWT', 'MySQL'],
+        stack: ['Spring Boot', 'Spring Security', 'JWT', 'MySQL', 'React'],
+        links: [
+            { label: 'Source', href: 'https://github.com/chandan2909/kodbank' },
+        ],
     },
     {
         id: 'kodcart',
         title: 'KodCart',
-        description: 'A full-stack e-commerce application: a React front end consuming a Spring Boot REST API, built with JPA/Hibernate and MySQL, with JWT authentication and Razorpay payment integration.',
+        featured: true,
+        description: 'E-commerce application: a React storefront on a Spring Boot REST API, built with JPA/Hibernate and MySQL, with JWT authentication and Razorpay payments.',
         image: '/assets/projects/kodcart.png',
-        github: 'https://github.com/chandan2909/kodcart-frontend',
-        githubBackend: 'https://github.com/chandan2909/kodcart-backend',
-        live: '',
-        tags: ['React', 'Spring Boot', 'JWT', 'MySQL', 'Razorpay'],
+        stack: ['Spring Boot', 'JPA/Hibernate', 'JWT', 'MySQL', 'Razorpay', 'React'],
+        links: [
+            { label: 'Backend', href: 'https://github.com/chandan2909/kodcart-backend' },
+            { label: 'Frontend', href: 'https://github.com/chandan2909/kodcart-frontend' },
+        ],
     },
     {
         id: 'kodemy',
         title: 'Kodemy',
-        description: 'Kodemy is a full-stack Learning Management System (LMS) built to deliver an engaging, modern online learning experience. Students can browse courses, watch video lectures, track their learning progress, and interact with an AI-powered chatbot — all within a sleek, responsive interface.',
+        featured: true,
+        description: 'Learning management system: course catalogue, video lectures, progress tracking and an AI chat assistant, on an Express and MySQL REST API.',
         image: '/assets/projects/kodemy.png',
-        github: 'https://github.com/chandan2909/lms-frontend',
-        live: 'https://kodemy.chandanpathak.me/',
-        tags: ['React JS', 'Express JS', 'MySQL', 'REST API', 'Node.js'],
-    },
-    {
-        id: 'portfolio',
-        title: 'Portfolio Website',
-        description: 'My personal portfolio, built with React, Vite and Tailwind CSS, showcasing my projects and academic background.',
-        image: '/assets/portfolio-screenshot.png',
-        github: 'https://github.com/chandan2909/portfolio',
-        live: 'https://chandanpathak.me',
-        tags: ['React', 'Vite', 'Tailwind CSS'],
+        stack: ['Node.js', 'Express', 'MySQL', 'REST', 'React'],
+        links: [
+            { label: 'Live site', href: 'https://kodemy.chandanpathak.me/' },
+            { label: 'Source', href: 'https://github.com/chandan2909/lms-frontend' },
+        ],
     },
     {
         id: 'atm',
         title: 'ATM Interface',
-        description: 'Interactive ATM management system built with modern programming concepts, featuring secure transactions and intuitive user interface design.',
-        image: '/assets/project-three.gif',
-        github: 'https://github.com/chandan2909/Atm-manage',
-        live: '',
-        tags: ['Java', 'OOP', 'SWING'],
+        description: 'Java Swing ATM simulator with secure transactions; KodBank grew out of it.',
+        stack: ['Java', 'Swing'],
+        links: [
+            { label: 'Source', href: 'https://github.com/chandan2909/Atm-manage' },
+        ],
+    },
+    {
+        id: 'portfolio',
+        title: 'This site',
+        description: 'React and Vite, with a serverless contact endpoint.',
+        stack: ['React', 'Vite', 'Tailwind'],
+        links: [
+            { label: 'Source', href: 'https://github.com/chandan2909/portfolio' },
+        ],
     },
 ];

@@ -1,20 +1,20 @@
 import React from 'react';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import Skills from './Skills';
-import { SKILL_GROUPS } from '../data/skills';
+import { SKILL_GROUPS, EDUCATION } from '../data/skills';
 
 describe('Skills component', () => {
-    it('lists every skill under its group', () => {
+    it('lists every skill group and every qualification', () => {
         render(<Skills />);
 
-        expect(screen.getByRole('heading', { name: /Technical Skills/i })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Skills' })).toBeInTheDocument();
         SKILL_GROUPS.forEach(({ category, skills }) => {
-            expect(screen.getByRole('heading', { name: category })).toBeInTheDocument();
-            const list = screen.getByRole('list', { name: category });
-            expect(within(list).getAllByRole('listitem').map((item) => item.textContent)).toEqual(skills);
+            expect(screen.getByText(category).tagName).toBe('DT');
+            expect(screen.getByText(skills.join(', '))).toBeInTheDocument();
         });
 
-        expect(screen.getByRole('heading', { name: /^Education$/i })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Education' })).toBeInTheDocument();
+        EDUCATION.forEach(({ degree }) => expect(screen.getByText(degree)).toBeInTheDocument());
     });
 });

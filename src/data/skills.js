@@ -1,27 +1,15 @@
-// Skills shown on the site: one card per group, in this order.
+// Skills shown on the site: one row per group, in this order.
 export const SKILL_GROUPS = [
-    {
-        category: 'Languages',
-        skills: ['Java', 'JavaScript', 'SQL', 'HTML5', 'CSS3'],
-    },
-    {
-        category: 'Frameworks & Libraries',
-        skills: ['Spring Boot', 'Spring Framework', 'Spring Security', 'JDBC', 'React', 'Node.js', 'Express.js', 'Tailwind CSS'],
-    },
-    {
-        category: 'Databases',
-        skills: ['MySQL', 'MS SQL Server'],
-    },
-    {
-        category: 'Cloud & Deployment',
-        skills: ['Vercel', 'Render', 'Aiven', 'Netlify'],
-    },
-    {
-        category: 'Tools',
-        skills: ['Git', 'GitHub', 'Postman', 'Docker', 'IntelliJ IDEA', 'Eclipse', 'VS Code', 'MySQL Workbench', 'Vitest'],
-    },
-    {
-        category: 'Concepts',
-        skills: ['OOP', 'DSA', 'Collections Framework', 'Exception Handling', 'REST APIs', 'MVC', 'Microservices', 'JWT Auth', 'RBAC', 'CRUD Operations'],
-    },
+    { category: 'Languages', skills: ['Java', 'SQL', 'JavaScript', 'HTML', 'CSS'] },
+    { category: 'Backend', skills: ['Spring Boot', 'Spring Security', 'JDBC', 'JPA/Hibernate', 'Node.js', 'Express'] },
+    { category: 'Databases', skills: ['MySQL', 'MS SQL Server'] },
+    { category: 'Front end', skills: ['React', 'Tailwind CSS'] },
+    { category: 'Tools & deployment', skills: ['Git', 'Docker', 'Postman', 'IntelliJ IDEA', 'Vitest', 'Vercel', 'Render', 'Aiven'] },
+    { category: 'Practices', skills: ['OOP', 'DSA', 'REST design', 'MVC', 'JWT auth', 'RBAC'] },
+];
+
+export const EDUCATION = [
+    { degree: 'Master of Computer Applications', school: 'Veer Bahadur Singh Purvanchal University', result: 'CGPA 8.0', years: '2023 — 2025' },
+    { degree: 'Bachelor of Science', school: 'Veer Bahadur Singh Purvanchal University', result: '63%' },
+    { degree: 'Higher Secondary (Intermediate)', school: 'Parvati Public School, Jaunpur', result: '62%' },
 ];
