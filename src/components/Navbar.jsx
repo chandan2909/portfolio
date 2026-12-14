@@ -145,12 +145,22 @@ const Navbar = () => {
 
         const updateActive = () => {
             const navbarHeight = 80;
-            let current = 'home';
+            const { scrollY, innerHeight } = window;
+            const pageBottom = document.documentElement.scrollHeight - 2;
+            let current = TRACKED_SECTIONS[0];
 
-            for (const id of TRACKED_SECTIONS) {
-                const el = document.getElementById(id);
-                if (el && el.getBoundingClientRect().top <= navbarHeight + window.innerHeight / 3) {
-                    current = id;
+            // On tall screens the next section's top can start inside the line below, or the page can run out
+            // before the last section reaches it. The ends of the page decide those cases.
+            if (scrollY <= 2) {
+                current = TRACKED_SECTIONS[0];
+            } else if (scrollY + innerHeight >= pageBottom) {
+                current = TRACKED_SECTIONS[TRACKED_SECTIONS.length - 1];
+            } else {
+                for (const id of TRACKED_SECTIONS) {
+                    const el = document.getElementById(id);
+                    if (el && el.getBoundingClientRect().top <= navbarHeight + innerHeight / 3) {
+                        current = id;
+                    }
                 }
             }
 
