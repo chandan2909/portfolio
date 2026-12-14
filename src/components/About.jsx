@@ -33,8 +33,8 @@ const About = () => {
                     <ScrollReveal direction="left" delay={100}>
                         <div className="h-full glass glass-interactive rounded-3xl p-8 transition-all duration-500 group">
                             <div className="flex items-center mb-6">
-                                <div className="bg-black rounded-full p-4 mr-4 group-hover:scale-110 transition-transform">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 16 16">
+                                <div className="bg-black dark:bg-white rounded-full p-4 mr-4 group-hover:scale-110 transition-transform">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" className="text-white dark:text-black" viewBox="0 0 16 16">
                                         <path d="M2 3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v.5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3z" />
                                         <path d="M2 6h12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6zm11 3.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1zm-3 0a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1zm-5 3a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1zm3 0a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1z" />
                                     </svg>
@@ -69,17 +69,17 @@ const About = () => {
                     </ScrollReveal>
 
                     <ScrollReveal direction="up" delay={300} className="lg:col-span-2">
-                        <div className="bg-black rounded-3xl p-8 border border-black shadow-xl group overflow-hidden relative">
+                        <div className="bg-black dark:bg-white rounded-3xl p-8 border border-black dark:border-white shadow-xl group overflow-hidden relative">
                             <div className="relative z-10">
                                 <div className="flex items-center mb-6">
-                                    <div className="bg-surface rounded-full p-4 mr-4 group-hover:rotate-12 transition-transform">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" className="text-black" viewBox="0 0 16 16">
+                                    <div className="bg-surface dark:bg-black rounded-full p-4 mr-4 group-hover:rotate-12 transition-transform">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" className="text-black dark:text-white" viewBox="0 0 16 16">
                                             <path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576 6.636 10.07Zm6.787-8.201L1.591 6.602l4.339 2.76 7.494-7.493Z" />
                                         </svg>
                                     </div>
-                                    <h3 className="text-white font-black text-2xl uppercase tracking-tight">Career Goals</h3>
+                                    <h3 className="text-white dark:text-black font-black text-2xl uppercase tracking-tight">Career Goals</h3>
                                 </div>
-                                <p className="text-gray-300 leading-relaxed text-base font-medium max-w-3xl">
+                                <p className="text-gray-300 dark:text-gray-700 leading-relaxed text-base font-medium max-w-3xl">
                                     I want to apply my skills in Java, Spring Boot and MySQL in an
                                     entry-level development role, delivering secure, high-performance
                                     solutions as part of a development team.

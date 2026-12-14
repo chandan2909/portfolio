@@ -74,11 +74,11 @@ const Projects = () => {
                                 </div>
 
                                 <div className="p-6 md:p-8 flex-1 flex flex-col">
-                                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                                    <div className="flex flex-col gap-2 mb-4">
                                         <h3 className="text-2xl font-black text-black dark:text-white uppercase tracking-tight group-hover:text-gray-700 dark:group-hover:text-gray-300 transition-colors">
                                             {project.title}
                                         </h3>
-                                        <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                                        <div className="flex flex-wrap gap-x-3 gap-y-1">
                                             {project.tags.map((tag) => (
                                                 <span key={tag} className="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">{tag}</span>
                                             ))}

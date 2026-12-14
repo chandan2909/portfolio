@@ -109,12 +109,12 @@ const Hero = () => {
                         </ScrollReveal>
 
                         <ScrollReveal direction="up" delay={200}>
-                            <div className="flex flex-wrap gap-4">
+                            <div className="flex flex-col min-[400px]:flex-row flex-wrap gap-4">
                                 <a
                                     href="https://chandanpathak.me/resume"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="bg-black dark:bg-white dark:text-black dark:hover:bg-gray-200 hover:bg-gray-800 text-white px-10 py-4 rounded-full font-semibold text-sm uppercase tracking-wider transition-all duration-300 shadow-sm"
+                                    className="text-center bg-black dark:bg-white dark:text-black dark:hover:bg-gray-200 hover:bg-gray-800 text-white px-10 py-4 rounded-full font-semibold text-sm uppercase tracking-wider transition-all duration-300 shadow-sm"
                                     aria-label="Download Chandan Pathak Resume PDF"
                                 >
                                     Download Resume
@@ -122,7 +122,7 @@ const Hero = () => {
                                 <a
                                     href="#contact"
                                     onClick={(e) => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView(); }}
-                                    className="glass glass-interactive text-black dark:text-white px-10 py-4 rounded-full font-semibold text-sm uppercase tracking-wider transition-all duration-300"
+                                    className="text-center glass glass-interactive text-black dark:text-white px-10 py-4 rounded-full font-semibold text-sm uppercase tracking-wider transition-all duration-300"
                                     aria-label="Go to contact section"
                                 >
                                     Contact Me

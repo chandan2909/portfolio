@@ -178,7 +178,6 @@ body::before {
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
-  overflow: overlay;
 }
 
 /* Performance optimizations */
@@ -234,12 +233,6 @@ body {
 ::selection {
   background-color: #2D2A26;
   color: #FAF8F5;
-}
-
-/* Custom Scroll Styling */
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px;
 }
 
 /* Navbar Scrolled State */
