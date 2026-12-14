@@ -2,7 +2,8 @@ import React from 'react';
 import { useDarkMode } from '../hooks/useDarkMode';
 
 // The saved or system theme is applied by the inline script in index.html, before first paint.
-const ThemeToggle = ({ className = '' }) => {
+// bare: a round icon button with no border, for inside the glass navigation bar.
+const ThemeToggle = ({ className = '', bare = false }) => {
     const isDark = useDarkMode();
 
     const toggleTheme = () => {
@@ -16,7 +17,9 @@ const ThemeToggle = ({ className = '' }) => {
             type="button"
             onClick={toggleTheme}
             aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-            className={`flex h-11 w-11 items-center justify-center rounded-md border border-line bg-field text-ink transition-colors duration-150 hover:border-line-strong md:h-9 md:w-9 ${className}`}
+            className={`flex h-11 w-11 items-center justify-center transition-colors duration-150 lg:h-9 lg:w-9 ${bare
+                ? 'rounded-full text-ink hover:bg-black/5 dark:hover:bg-white/10'
+                : 'rounded-md border border-line bg-field text-ink hover:border-line-strong'} ${className}`}
         >
             {isDark ? (
                 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

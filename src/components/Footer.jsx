@@ -3,7 +3,7 @@ import { GITHUB_URL, LINKEDIN_URL } from './Hero';
 
 const Footer = () => (
     <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-site flex-wrap items-center justify-between gap-3 px-5 py-7 font-mono text-[13px] text-faint md:px-10">
+        <div className="mx-auto flex max-w-site flex-wrap items-center justify-between gap-3 px-5 pb-28 pt-7 font-mono lg:pb-7 text-[13px] text-faint md:px-10">
             <p>© {new Date().getFullYear()} Chandan Pathak</p>
             <p className="flex gap-5">
                 <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="hover:text-ink">GitHub</a>

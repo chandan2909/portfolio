@@ -5,7 +5,7 @@ export const GITHUB_URL = 'https://github.com/chandan2909';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/chandanpathak291';
 
 const Hero = () => (
-    <section id="top" aria-labelledby="hero-heading" className="pb-14 pt-14 md:pb-24 md:pt-28">
+    <section id="top" aria-labelledby="hero-heading" className="pb-14 pt-10 md:pb-24 md:pt-20">
         <p className="mb-5 flex items-center gap-2.5 font-mono text-xs text-faint md:mb-7 md:text-[13px]">
             <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-ok" />
             Open to entry-level backend roles<span className="hidden sm:inline"> · Noida, India</span>
