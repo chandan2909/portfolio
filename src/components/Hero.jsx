@@ -6,7 +6,7 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/in/chandanpathak291';
 
 const Hero = () => (
     <section id="top" aria-labelledby="hero-heading" className="pb-14 pt-10 md:pb-24 md:pt-20">
-        <h1 id="hero-heading" className="max-w-[820px] text-[34px] font-semibold leading-[1.15] tracking-[-0.02em] md:text-[52px] md:leading-[1.1] md:tracking-[-0.025em]">
+        <h1 id="hero-heading" className="max-w-[820px] text-[30px] font-semibold leading-[1.15] tracking-[-0.02em] min-[360px]:text-[34px] md:text-[52px] md:leading-[1.1] md:tracking-[-0.025em]">
             Backend developer working in Java, Spring Boot and MySQL.
         </h1>
         <p className="mt-5 max-w-[640px] text-base leading-[1.65] text-body md:mt-7 md:text-lg">
@@ -27,8 +27,8 @@ const Hero = () => (
                 </a>
             </div>
             <p className="mt-2.5 flex gap-6 text-[15px] sm:mt-0">
-                <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="link">GitHub ↗</a>
-                <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="link">LinkedIn ↗</a>
+                <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="link tap">GitHub ↗</a>
+                <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="link tap">LinkedIn ↗</a>
             </p>
         </div>
     </section>

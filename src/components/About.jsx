@@ -34,7 +34,10 @@ const About = () => (
                 <article key={`${job.company}-${job.role}`}>
                     <div className="flex flex-col-reverse gap-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                         <h3 className="text-[17px] font-semibold md:text-lg">
-                            {job.role} <span className="font-normal text-muted">· {job.company}</span>
+                            {job.role}
+                            {/* On phones the company gets its own line, so the dot never hangs at a line end */}
+                            <span className="hidden font-normal text-muted sm:inline"> · </span>
+                            <span className="block font-normal text-muted sm:inline">{job.company}</span>
                         </h3>
                         <p className="shrink-0 font-mono text-xs text-faint md:text-[13px]">{job.period}</p>
                     </div>

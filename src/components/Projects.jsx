@@ -3,7 +3,7 @@ import Section from './Section';
 import { PROJECTS } from '../data/projects';
 
 const ExternalLink = ({ href, label, title, className = 'link' }) => (
-    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label}: ${title}`} className={className}>
+    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label}: ${title}`} className={`tap ${className}`}>
         {label} ↗
     </a>
 );

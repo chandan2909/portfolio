@@ -61,6 +61,16 @@
     @apply text-link underline-offset-4 hover:text-link-hover hover:underline;
   }
 
+  /* A tap area at least 44px tall around a small text link, without changing the layout */
+  .tap {
+    @apply relative;
+  }
+  .tap::after {
+    content: '';
+    position: absolute;
+    inset: -12px -6px;
+  }
+
   .btn {
     @apply inline-flex min-h-[44px] items-center justify-center rounded-md px-5 text-[15px] font-medium transition-colors duration-150;
   }

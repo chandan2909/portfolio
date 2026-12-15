@@ -51,10 +51,10 @@ const Contact = () => {
                 <p className="mt-4 text-[15px] leading-[1.65] text-body">
                     Send a message here, or reach me on LinkedIn. I'll get back to you as soon as I can.
                 </p>
-                <ul className="mt-5 flex flex-col gap-2 text-[15px]">
-                    <li><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="link">LinkedIn ↗</a></li>
-                    <li><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="link">GitHub ↗</a></li>
-                    <li><a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="link">Résumé (PDF) ↗</a></li>
+                <ul className="mt-3 flex flex-col text-[15px]">
+                    <li><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-[44px] items-center">LinkedIn ↗</a></li>
+                    <li><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-[44px] items-center">GitHub ↗</a></li>
+                    <li><a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-[44px] items-center">Résumé (PDF) ↗</a></li>
                 </ul>
             </div>
 
