@@ -1,5 +1,5 @@
 import React from 'react';
-import { describe, it, expect, vi, afterEach } from 'vitest';
+import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import { render, screen, fireEvent, within, act } from '@testing-library/react';
 import Navbar, { currentSection } from './Navbar';
 
@@ -11,7 +11,21 @@ const openMenu = () => {
 
 const nav = () => within(screen.getByRole('navigation', { name: 'Main navigation' }));
 
+// The test setup reports a phone-sized screen; the desktop bar needs the media query to match.
+const useDesktop = () => {
+    let original;
+    beforeEach(() => {
+        original = window.matchMedia;
+        window.matchMedia = (query) => ({ ...original(query), matches: query === '(min-width: 1024px)' });
+    });
+    afterEach(() => {
+        window.matchMedia = original;
+    });
+};
+
 describe('Navbar About menu', () => {
+    useDesktop();
+
     it('is closed until the About button is clicked', () => {
         render(<Navbar />);
         expect(screen.queryByRole('link', { name: 'Education' })).toBeNull();
@@ -66,7 +80,7 @@ describe('Navbar About menu', () => {
         const last = nav().getByRole('link', { name: 'Education' });
         last.focus();
         fireEvent.keyDown(last, { key: 'Tab' });
-        expect(nav().getByRole('link', { name: 'Work' })).toHaveFocus();
+        expect(nav().getByRole('link', { name: 'Projects' })).toHaveFocus();
     });
 
     it('closes on Escape and on a click outside the nav', () => {
@@ -83,6 +97,8 @@ describe('Navbar About menu', () => {
 });
 
 describe('Navbar tabs', () => {
+    useDesktop();
+
     afterEach(() => {
         document.documentElement.classList.remove('dark');
     });
@@ -111,6 +127,33 @@ describe('Navbar tabs', () => {
             document.documentElement.classList.add('dark');
         });
         expect(bar).toHaveAttribute('data-theme', 'dark');
+    });
+});
+
+describe('Navbar section strip on phones', () => {
+    it('lists every section, with only the current one marked', () => {
+        render(<Navbar />);
+        const links = nav().getAllByRole('link');
+        expect(links.map((link) => link.getAttribute('href'))).toEqual(
+            ['#top', '#about', '#experience', '#skills', '#education', '#projects', '#contact'],
+        );
+        expect(links.filter((link) => link.getAttribute('aria-current'))).toEqual([nav().getByRole('link', { name: 'Home' })]);
+        expect(screen.queryByRole('button', { name: 'About' })).toBeNull();
+    });
+
+    it('scrolls to a section and marks it when tapped', () => {
+        const section = document.createElement('section');
+        section.id = 'education';
+        section.scrollIntoView = vi.fn();
+        document.body.appendChild(section);
+
+        render(<Navbar />);
+        const link = nav().getByRole('link', { name: 'Education' });
+        fireEvent.click(link);
+
+        expect(section.scrollIntoView).toHaveBeenCalled();
+        expect(link).toHaveAttribute('aria-current', 'true');
+        section.remove();
     });
 });
 

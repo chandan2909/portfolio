@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import React, { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Glass, TabBar } from 'glisse';
 import ThemeToggle from './ThemeToggle';
 import { GITHUB_URL, LINKEDIN_URL } from './Hero';
@@ -15,32 +15,35 @@ const ABOUT_LINKS = [
 const NAV_ITEMS = [
     { name: 'Home', id: 'top' },
     { name: 'About', id: 'about', links: ABOUT_LINKS },
-    { name: 'Projects', id: 'projects', mobileName: 'Work' },
+    { name: 'Projects', id: 'projects' },
     { name: 'Contact', id: 'contact' },
 ];
 
-const NAV_ICONS = {
-    'Home': (
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" />
-        </svg>
-    ),
-    'About': (
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" />
-        </svg>
-    ),
-    'Projects': (
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <rect x="2" y="7" width="20" height="14" rx="2" ry="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-        </svg>
-    ),
-    'Contact': (
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" />
-        </svg>
-    ),
+const icon = (paths) => (
+    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        {paths}
+    </svg>
+);
+
+const SECTION_ICONS = {
+    top: icon(<><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></>),
+    about: icon(<><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></>),
+    experience: icon(<><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></>),
+    skills: icon(<><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></>),
+    education: icon(<><path d="M22 10L12 5 2 10l10 5 10-5z" /><path d="M6 12v5c3 2 9 2 12 0v-5" /></>),
+    projects: icon(<><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></>),
+    contact: icon(<><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></>),
 };
+
+// Phones show every section in one strip: the current one opens out with its name and sits in the middle, the
+// rest fold down to icons either side of it.
+const STRIP_ITEMS = [
+    { id: 'top', name: 'Home' },
+    ...ABOUT_LINKS.map((link) => ({ ...link, name: link.id === 'about' ? 'About' : link.name })),
+    { id: 'projects', name: 'Work' },
+    { id: 'contact', name: 'Contact' },
+];
+const STRIP_ICON_WIDTH = 40;
 
 // Darker greys than the rest of the page: the bar floats over everything, including black panels.
 const MENU_ITEM_ACTIVE = 'bg-black/10 text-ink dark:bg-white/15';
@@ -76,6 +79,88 @@ const Chevron = ({ className }) => (
         <polyline points="6 9 12 15 18 9" />
     </svg>
 );
+
+
+// Folded items are all the same width, so where the strip has to sit follows from the open item's label alone.
+const SectionStrip = ({ active, goTo }) => {
+    const viewportRef = useRef(null);
+    const labelRefs = useRef({});
+    const swipeRef = useRef(null);
+    const [offset, setOffset] = useState(0);
+    const index = Math.max(0, STRIP_ITEMS.findIndex((item) => item.id === active));
+
+    // A sideways swipe steps to the section either side, for the ones that have slid out of sight.
+    const startSwipe = (e) => {
+        swipeRef.current = { x: e.clientX, y: e.clientY, swiped: false };
+    };
+    const endSwipe = (e) => {
+        const swipe = swipeRef.current;
+        if (!swipe) return;
+        const dx = e.clientX - swipe.x;
+        if (Math.abs(dx) < 30 || Math.abs(dx) < Math.abs(e.clientY - swipe.y)) return;
+        swipe.swiped = true;
+        const next = STRIP_ITEMS[Math.min(STRIP_ITEMS.length - 1, Math.max(0, index + (dx < 0 ? 1 : -1)))];
+        if (next.id !== STRIP_ITEMS[index].id) goTo(next.id);
+    };
+
+    useLayoutEffect(() => {
+        const centre = () => {
+            const viewport = viewportRef.current;
+            if (!viewport) return;
+            const openWidth = STRIP_ICON_WIDTH + (labelRefs.current[STRIP_ITEMS[index].id]?.scrollWidth ?? 0);
+            setOffset(viewport.clientWidth / 2 - (index * STRIP_ICON_WIDTH + openWidth / 2));
+        };
+        centre();
+        document.fonts?.ready.then(centre);
+        window.addEventListener('resize', centre);
+        return () => window.removeEventListener('resize', centre);
+    }, [index]);
+
+    return (
+        <Glass className="site-nav-strip rounded-full p-1.5">
+            <div
+                ref={viewportRef}
+                className="site-nav-strip-viewport h-10 overflow-hidden rounded-full"
+                onPointerDown={startSwipe}
+                onPointerUp={endSwipe}
+                onPointerCancel={() => { swipeRef.current = null; }}
+            >
+                <ul className="site-nav-strip-track flex h-full" style={{ transform: `translateX(${offset}px)` }}>
+                    {STRIP_ITEMS.map((item) => {
+                        const isActive = item.id === STRIP_ITEMS[index].id;
+                        return (
+                            <li key={item.id} className="flex shrink-0">
+                                <a
+                                    href={`#${item.id}`}
+                                    aria-current={isActive ? 'true' : undefined}
+                                    data-active={isActive || undefined}
+                                    draggable={false}
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        if (!swipeRef.current?.swiped) goTo(item.id);
+                                        swipeRef.current = null;
+                                    }}
+                                    className={`site-nav-strip-item flex h-10 items-center rounded-full ${
+                                        isActive ? MENU_ITEM_ACTIVE : 'text-muted hover:text-ink'
+                                    }`}
+                                >
+                                    <span className="flex w-10 shrink-0 justify-center">{SECTION_ICONS[item.id]}</span>
+                                    <span className="site-nav-strip-label grid">
+                                        <span className="min-w-0 overflow-hidden">
+                                            <span ref={(el) => { labelRefs.current[item.id] = el; }} className="block w-max whitespace-nowrap pr-4 text-[13px] font-medium">
+                                                {item.name}
+                                            </span>
+                                        </span>
+                                    </span>
+                                </a>
+                            </li>
+                        );
+                    })}
+                </ul>
+            </div>
+        </Glass>
+    );
+};
 
 const NavTabContext = createContext(null);
 
@@ -134,10 +219,15 @@ const Navbar = () => {
     const trackScrollRef = useRef(() => {});
     const isDark = useDarkMode();
     const isDesktop = useIsDesktop();
-    const [active, setActive] = useState('home');
+    const [active, setActive] = useState('top');
     const [menuOpen, setMenuOpen] = useState(false);
 
     const activeTab = NAV_ITEMS.find((item) => (item.links ? item.links.some((link) => link.id === active) : item.id === active))?.id ?? null;
+
+    // The menu belongs to the desktop bar; phones list its sections in the strip.
+    useEffect(() => {
+        if (!isDesktop) setMenuOpen(false);
+    }, [isDesktop]);
 
     useEffect(() => {
         if (!menuOpen) return undefined;
@@ -229,14 +319,12 @@ const Navbar = () => {
     const tabs = NAV_ITEMS.map((item) => ({
         value: item.id,
         href: `#${item.id}`,
-        icon: isDesktop ? undefined : NAV_ICONS[item.name],
         label: item.links ? (
             <span className="inline-flex items-center gap-1">
                 {item.name}
-                {/* Points the way the menu opens: down from the top bar, up from the bottom one. */}
-                <Chevron className={(isDesktop ? menuOpen : !menuOpen) ? 'rotate-180' : ''} />
+                <Chevron className={menuOpen ? 'rotate-180' : ''} />
             </span>
-        ) : (!isDesktop && item.mobileName) || item.name,
+        ) : item.name,
     }));
 
     return (
@@ -247,40 +335,38 @@ const Navbar = () => {
             aria-label="Main navigation"
             onKeyDown={handleMenuTab}
         >
-            <NavTabContext.Provider value={tabContext}>
-                {/* The nav already names this landmark. Each layout gets a fresh bar, so Glisse measures the right tab size. */}
-                <TabBar
-                    key={isDesktop ? 'desktop' : 'mobile'}
-                    role="none"
-                    items={tabs}
-                    value={menuOpen ? 'about' : activeTab}
-                    link={NavTab}
-                />
-            </NavTabContext.Provider>
+            {isDesktop ? (
+                <NavTabContext.Provider value={tabContext}>
+                    {/* The nav already names this landmark. */}
+                    <TabBar role="none" items={tabs} value={menuOpen ? 'about' : activeTab} link={NavTab} />
 
-            {/* Outside the bar: glass inside glass can't blur the page behind it. */}
-            {/* Always in the page so it can slide open and shut like an accordion. While shut it is hidden
-                from screen readers and can't be tabbed into. */}
-            <div
-                className="site-nav-menu absolute bottom-full mb-3 lg:bottom-auto lg:mb-0 lg:top-full lg:mt-3 w-44 p-1.5 flex flex-col gap-0.5 glass-menu rounded-2xl"
-                data-open={menuOpen || undefined}
-                aria-hidden={!menuOpen}
-                {...(!menuOpen && { inert: '' })}
-            >
-                    {ABOUT_LINKS.map((link) => (
-                        <a
-                            key={link.id}
-                            href={`#${link.id}`}
-                            aria-current={link.id === active ? 'true' : undefined}
-                            onClick={(e) => { e.preventDefault(); tabContext.goTo(link.id); }}
-                            className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors duration-150 ${
-                                link.id === active ? MENU_ITEM_ACTIVE : MENU_ITEM_INACTIVE
-                            }`}
-                        >
-                            {link.name}
-                        </a>
-                    ))}
-            </div>
+                    {/* Outside the bar: glass inside glass can't blur the page behind it. Always in the page so it
+                        can slide open and shut like an accordion; while shut it is hidden from screen readers and
+                        can't be tabbed into. */}
+                    <div
+                        className="site-nav-menu absolute top-full mt-3 w-44 p-1.5 flex flex-col gap-0.5 glass-menu rounded-2xl"
+                        data-open={menuOpen || undefined}
+                        aria-hidden={!menuOpen}
+                        {...(!menuOpen && { inert: '' })}
+                    >
+                        {ABOUT_LINKS.map((link) => (
+                            <a
+                                key={link.id}
+                                href={`#${link.id}`}
+                                aria-current={link.id === active ? 'true' : undefined}
+                                onClick={(e) => { e.preventDefault(); tabContext.goTo(link.id); }}
+                                className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors duration-150 ${
+                                    link.id === active ? MENU_ITEM_ACTIVE : MENU_ITEM_INACTIVE
+                                }`}
+                            >
+                                {link.name}
+                            </a>
+                        ))}
+                    </div>
+                </NavTabContext.Provider>
+            ) : (
+                <SectionStrip active={active} goTo={tabContext.goTo} />
+            )}
 
             <Glass className="rounded-full flex items-center gap-1 px-2">
                 <ThemeToggle bare />

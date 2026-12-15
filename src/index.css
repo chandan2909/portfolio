@@ -139,16 +139,7 @@
   --lg-blur: 24px;
   --lg-foreground: var(--ink);
   --lg-muted: var(--muted);
-  --nav-tab-width: 56px;
-}
-@media (min-width: 360px) {
-  .site-nav { --nav-tab-width: 62px; }
-}
-@media (min-width: 420px) {
-  .site-nav { --nav-tab-width: 72px; }
-}
-@media (min-width: 1024px) {
-  .site-nav { --nav-tab-width: 104px; }
+  --nav-tab-width: 104px;
 }
 .site-nav .lg-glass,
 .site-nav .lg-glass[data-rim] {
@@ -161,33 +152,97 @@
   -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.5);
   backdrop-filter: blur(var(--lg-blur)) saturate(1.5);
 }
-.site-nav .lg-tab-bar,
-.site-nav .lg-tab-bar[data-icons] {
+.site-nav .lg-tab-bar {
   --lg-tab-width: var(--nav-tab-width);
   --lg-tab-selected: var(--lg-foreground);
-}
-.site-nav .lg-tab-bar {
   --lg-tab-height: 40px;
-}
-.site-nav .lg-tab-bar[data-icons] {
-  --lg-tab-height: 52px;
 }
 .site-nav .lg-tab-bar :is(.lg-tab, .lg-tab-copy) {
   font-size: 14px;
   font-weight: 500;
 }
-.site-nav .lg-tab-bar[data-icons] :is(.lg-tab, .lg-tab-copy) {
-  font-size: 10px;
+/* Lines the About menu up with the About tab, second in the bar after its 4px inset */
+.site-nav-menu {
+  left: calc(4px + var(--nav-tab-width));
 }
-@media (min-width: 360px) {
-  .site-nav .lg-tab-bar[data-icons] :is(.lg-tab, .lg-tab-copy) { font-size: 11px; }
+/* The About menu slides down from the About tab like an accordion. The clip reaches past the panel when open so
+   its shadow shows. */
+.site-nav-menu {
+  clip-path: inset(-40px -40px 100% -40px round 16px);
+  visibility: hidden;
+  transition: clip-path 280ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 280ms;
 }
-.site-nav .lg-tab-bar[data-icons] .lg-tab {
-  color: var(--lg-muted);
+.site-nav-menu[data-open] {
+  clip-path: inset(-40px round 16px);
+  visibility: visible;
+  transition: clip-path 280ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s;
 }
-.site-nav .lg-tab-icon > svg {
-  width: 20px;
-  height: 20px;
+/* Phones: every section in one strip. The open item's label unfolds while the strip slides it to the middle;
+   items near the ends fade out under the glass edge. */
+.site-nav-strip-viewport {
+  width: min(calc(100vw - 118px), 300px);
+  touch-action: pan-y;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+}
+.site-nav-strip-track,
+.site-nav-strip-label {
+  transition-duration: 380ms;
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.site-nav-strip-track {
+  transition-property: transform;
+}
+.site-nav-strip-item {
+  transition: background-color 380ms, color 200ms;
+}
+.site-nav-strip-label {
+  grid-template-columns: 0fr;
+  transition-property: grid-template-columns;
+}
+.site-nav-strip-item[data-active] .site-nav-strip-label {
+  grid-template-columns: 1fr;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-menu { background-color: var(--page); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-menu {
+    background-color: var(--page);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ─── Liquid glass navigation (Glisse) ─────────────────
+   Keeps the library's motion and refraction, with this site's type and colours. The stronger blur and fill
+   matter: page text passes behind the bar, and Glisse's 3px blur leaves it readable through the labels. */
+.site-nav {
+  --lg-glass: var(--glass-bar-bg);
+  --lg-blur: 24px;
+  --lg-foreground: var(--ink);
+  --lg-muted: var(--muted);
+  --nav-tab-width: 104px;
+}
+.site-nav .lg-glass,
+.site-nav .lg-glass[data-rim] {
+  box-shadow: var(--glass-shadow);
+}
+/* Plain blur at rest: Glisse's displacement filter halved the frame rate (144 to 70fps), for a bend
+   that a 24px blur hides anyway. The lens still refracts while a tab is pressed or dragged. */
+.site-nav > .lg-glass,
+.site-nav .lg-tab-bar-glass {
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.5);
+  backdrop-filter: blur(var(--lg-blur)) saturate(1.5);
+}
+.site-nav .lg-tab-bar {
+  --lg-tab-width: var(--nav-tab-width);
+  --lg-tab-selected: var(--lg-foreground);
+  --lg-tab-height: 40px;
+}
+.site-nav .lg-tab-bar :is(.lg-tab, .lg-tab-copy) {
+  font-size: 14px;
+  font-weight: 500;
 }
 /* Lines the About menu up with the About tab, second in the bar after its 4px inset */
 .site-nav-menu {
