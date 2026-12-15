@@ -48,7 +48,7 @@ const MENU_ITEM_INACTIVE = 'text-muted hover:bg-black/5 hover:text-ink dark:hove
 const SOCIAL_LINK = `flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-150 ${MENU_ITEM_INACTIVE}`;
 
 // Every section, in page order.
-const TRACKED_SECTIONS = ['top', 'about', 'experience', 'projects', 'skills', 'education', 'contact'];
+const TRACKED_SECTIONS = ['top', 'about', 'experience', 'skills', 'education', 'projects', 'contact'];
 const DESKTOP_QUERY = '(min-width: 1024px)';
 // With no scroll events for this long, a scroll started from the nav has finished.
 const SCROLL_SETTLE_MS = 150;
@@ -161,15 +161,19 @@ const Navbar = () => {
 
     useEffect(() => {
         let settleTimer = 0;
-        let scrollingToTarget = false;
+        let scrollingToTarget = null;
 
         const updateActive = () => setActive(currentSection());
 
+        // Once a scroll from the nav ends, the section chosen stays selected if it is on screen. Near the end of
+        // the page it may not reach the line currentSection() uses, as the page runs out first.
         const waitForScrollToSettle = () => {
             clearTimeout(settleTimer);
             settleTimer = setTimeout(() => {
-                scrollingToTarget = false;
-                updateActive();
+                const top = document.getElementById(scrollingToTarget)?.getBoundingClientRect().top;
+                if (top !== undefined && top >= 0 && top < window.innerHeight) setActive(scrollingToTarget);
+                else updateActive();
+                scrollingToTarget = null;
             }, SCROLL_SETTLE_MS);
         };
 
@@ -179,8 +183,8 @@ const Navbar = () => {
             else updateActive();
         };
 
-        trackScrollRef.current = () => {
-            scrollingToTarget = true;
+        trackScrollRef.current = (id) => {
+            scrollingToTarget = id;
             waitForScrollToSettle();
         };
 
@@ -198,7 +202,7 @@ const Navbar = () => {
         goTo: (id) => {
             setMenuOpen(false);
             setActive(id);
-            trackScrollRef.current();
+            trackScrollRef.current(id);
             document.getElementById(id)?.scrollIntoView();
         },
     }), [menuOpen]);

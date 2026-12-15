@@ -24,9 +24,10 @@ function Portfolio() {
             </div>
             <main id="main" className="mx-auto max-w-site px-5 md:px-10">
                 <Hero />
+                {/* Same order as the navigation: About's menu covers About, Experience, Skills and Education */}
                 <About />
-                <Projects />
                 <Skills />
+                <Projects />
                 <Contact />
             </main>
             <Footer />
