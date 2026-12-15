@@ -183,6 +183,23 @@
 .site-nav-menu {
   left: calc(4px + var(--nav-tab-width));
 }
+/* The About menu slides open from the About tab like an accordion: down from the top bar on desktop, up from
+   the bottom bar on phones. The clip reaches past the panel when open so its shadow shows. */
+.site-nav-menu {
+  clip-path: inset(100% -40px -40px -40px round 16px);
+  visibility: hidden;
+  transition: clip-path 280ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 280ms;
+}
+.site-nav-menu[data-open] {
+  clip-path: inset(-40px round 16px);
+  visibility: visible;
+  transition: clip-path 280ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s;
+}
+@media (min-width: 1024px) {
+  .site-nav-menu:not([data-open]) {
+    clip-path: inset(-40px -40px 100% -40px round 16px);
+  }
+}
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .site-nav { --lg-glass: var(--page); }
 }

@@ -259,8 +259,14 @@ const Navbar = () => {
             </NavTabContext.Provider>
 
             {/* Outside the bar: glass inside glass can't blur the page behind it. */}
-            {menuOpen && (
-                <div className="site-nav-menu absolute bottom-full mb-3 lg:bottom-auto lg:mb-0 lg:top-full lg:mt-3 w-44 p-1.5 flex flex-col gap-0.5 glass-menu rounded-2xl">
+            {/* Always in the page so it can slide open and shut like an accordion. While shut it is hidden
+                from screen readers and can't be tabbed into. */}
+            <div
+                className="site-nav-menu absolute bottom-full mb-3 lg:bottom-auto lg:mb-0 lg:top-full lg:mt-3 w-44 p-1.5 flex flex-col gap-0.5 glass-menu rounded-2xl"
+                data-open={menuOpen || undefined}
+                aria-hidden={!menuOpen}
+                {...(!menuOpen && { inert: '' })}
+            >
                     {ABOUT_LINKS.map((link) => (
                         <a
                             key={link.id}
@@ -274,8 +280,7 @@ const Navbar = () => {
                             {link.name}
                         </a>
                     ))}
-                </div>
-            )}
+            </div>
 
             <Glass className="rounded-full flex items-center gap-1 px-2">
                 <ThemeToggle bare />
