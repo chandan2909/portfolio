@@ -43,7 +43,7 @@ const Projects = () => {
     const others = PROJECTS.filter((project) => !project.featured);
 
     return (
-        <Section id="projects" label="Selected projects" className="space-y-11 md:space-y-14">
+        <Section id="projects" label="Selected projects" labelOffset="md:pt-[7px]" className="space-y-11 md:space-y-14">
             {featured.map((project) => <FeaturedProject key={project.id} project={project} />)}
 
             {others.length > 0 && (
@@ -51,12 +51,12 @@ const Projects = () => {
                     <h3 className="mb-1 font-mono text-[13px] font-normal text-faint">Also</h3>
                     <ul>
                         {others.map((project) => (
-                            <li key={project.id} className="flex flex-col gap-1 border-b border-line py-4 text-[15px] sm:flex-row sm:justify-between sm:gap-6">
+                            <li key={project.id} className="flex flex-col gap-1 border-b border-line py-4 text-[15px] sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                                 <p>
                                     <ExternalLink {...project.links[0]} label={project.title} title={project.links[0].label} className="font-medium text-ink underline-offset-4 hover:underline" />
                                     <span className="text-muted"> — {project.description}</span>
                                 </p>
-                                <Stack items={project.stack} className="shrink-0 sm:pt-0.5" />
+                                <Stack items={project.stack} className="shrink-0" />
                             </li>
                         ))}
                     </ul>

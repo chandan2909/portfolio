@@ -43,7 +43,7 @@ const Contact = () => {
     };
 
     return (
-        <Section id="contact" label="Contact" className="flex flex-col gap-10 lg:flex-row lg:gap-14">
+        <Section id="contact" label="Contact" labelOffset="md:pt-[11px]" className="flex flex-col gap-10 lg:flex-row lg:gap-14">
             <div className="lg:w-[38%] lg:shrink-0">
                 <p className="text-[22px] font-semibold leading-[1.3] tracking-[-0.01em] md:text-[26px] md:tracking-[-0.015em]">
                     Hiring for a backend role? I'd like to hear about it.

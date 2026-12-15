@@ -16,8 +16,11 @@ function Portfolio() {
             </a>
             {/* The navigation floats over the page as a liquid glass bar: at the top on desktop, at the bottom on phones */}
             <Navbar />
-            <div className="mx-auto flex h-12 max-w-site items-center px-5 pt-6 box-content md:px-10 lg:pt-7">
-                <a href="#top" className="text-[15px] font-semibold text-ink">Chandan Pathak</a>
+            {/* Same width and padding as the page below, and as tall as the glass bar, so the name lines up with both */}
+            <div className="mx-auto max-w-site px-5 md:px-10">
+                <div className="mt-6 flex h-12 items-center">
+                    <a href="#top" className="text-[15px] font-semibold text-ink">Chandan Pathak</a>
+                </div>
             </div>
             <main id="main" className="mx-auto max-w-site px-5 md:px-10">
                 <Hero />

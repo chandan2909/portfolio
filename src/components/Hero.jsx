@@ -6,10 +6,6 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/in/chandanpathak291';
 
 const Hero = () => (
     <section id="top" aria-labelledby="hero-heading" className="pb-14 pt-10 md:pb-24 md:pt-20">
-        <p className="mb-5 flex items-center gap-2.5 font-mono text-xs text-faint md:mb-7 md:text-[13px]">
-            <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-ok" />
-            Open to entry-level backend roles<span className="hidden sm:inline"> · Noida, India</span>
-        </p>
         <h1 id="hero-heading" className="max-w-[820px] text-[34px] font-semibold leading-[1.15] tracking-[-0.02em] md:text-[52px] md:leading-[1.1] md:tracking-[-0.025em]">
             Backend developer working in Java, Spring Boot and MySQL.
         </h1>

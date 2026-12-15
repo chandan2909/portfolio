@@ -16,7 +16,7 @@ const EXPERIENCE = [
 
 const About = () => (
     <>
-        <Section id="about" label="About" className="max-w-[680px] space-y-[18px] text-base leading-[1.7] text-body md:text-[17px]">
+        <Section id="about" label="About" labelOffset="md:pt-[5px]" className="max-w-[680px] space-y-[18px] text-base leading-[1.7] text-body md:text-[17px]">
             <p>
                 I work mostly on the server side: modelling data in MySQL, writing Spring Boot services around it, and
                 keeping them secure with Spring Security, BCrypt and JWT. On the front end I use React to put those
@@ -29,7 +29,7 @@ const About = () => (
             </p>
         </Section>
 
-        <Section id="experience" label="Experience" className="space-y-10">
+        <Section id="experience" label="Experience" labelOffset="md:pt-[6px]" className="space-y-10">
             {EXPERIENCE.map((job) => (
                 <article key={`${job.company}-${job.role}`}>
                     <div className="flex flex-col-reverse gap-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
