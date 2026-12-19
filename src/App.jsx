@@ -18,7 +18,7 @@ function Portfolio() {
             <Navbar />
             {/* Same width and padding as the page below, and as tall as the glass bar, so the name lines up with both */}
             <div className="mx-auto max-w-site px-5 md:px-10">
-                <div className="mt-6 flex h-12 items-center">
+                <div className="mt-4 flex h-10 items-center lg:mt-6 lg:h-12">
                     <a href="#top" className="text-[15px] font-semibold text-ink">Chandan Pathak</a>
                 </div>
             </div>

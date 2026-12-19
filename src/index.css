@@ -10,7 +10,9 @@
   --muted: #57534E;
   --faint: #6B6862;
   --line: #E7E5E4;
-  --line-strong: #D6D3CE;
+  /* Control borders: 3:1 against the page, so buttons and fields read as boxes */
+  --line-strong: #8F8B84;
+  --ink-hover: #34322E;
   --link: #1F4FBF;
   --link-hover: #163A8C;
   --ok: #2F855A;
@@ -25,7 +27,8 @@
   --muted: #A8A49C;
   --faint: #9C988F;
   --line: #2B2A27;
-  --line-strong: #3A3835;
+  --line-strong: #706C65;
+  --ink-hover: #FFFFFF;
   --link: #8DB1FF;
   --link-hover: #B5CDFF;
   --ok: #4CAF7A;
@@ -76,11 +79,11 @@
   }
 
   .btn-primary {
-    @apply btn bg-ink text-page hover:opacity-90;
+    @apply btn bg-ink text-page hover:bg-[var(--ink-hover)];
   }
 
   .btn-secondary {
-    @apply btn border border-line-strong bg-field text-ink hover:border-faint;
+    @apply btn border border-line-strong bg-field text-ink hover:border-ink;
   }
 
   .input {
@@ -102,12 +105,12 @@
 }
 
 :root {
-  --glass-bar-bg: rgba(250, 250, 249, 0.72);
+  --glass-bar-bg: rgba(250, 250, 249, 0.82);
   --glass-menu-bg: rgba(250, 250, 249, 0.9);
   --glass-shadow: 0 8px 28px rgba(28, 27, 25, 0.12);
 }
 .dark {
-  --glass-bar-bg: rgba(31, 30, 28, 0.72);
+  --glass-bar-bg: rgba(31, 30, 28, 0.82);
   --glass-menu-bg: rgba(31, 30, 28, 0.9);
   --glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
 }
@@ -180,7 +183,7 @@
 /* Phones: every section in one strip. The open item's label unfolds while the strip slides it to the middle;
    items near the ends fade out under the glass edge. */
 .site-nav-strip-viewport {
-  width: min(calc(100vw - 118px), 300px);
+  width: min(calc(100vw - 118px), 340px);
   touch-action: pan-y;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
   mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
@@ -276,3 +279,18 @@
   }
 }
 
+
+/* Short screens (small phones, phones on their side): a tighter hero, so both buttons show above the bottom bar. */
+@media (max-height: 600px) and (max-width: 1023px) {
+  #top { padding-top: 1rem; }
+  #hero-heading + p { margin-top: 0.75rem; }
+  #hero-heading + p + div { margin-top: 1.25rem; }
+  /* Side by side instead of stacked */
+  #hero-heading + p + div > div { flex-direction: row; }
+  #hero-heading + p + div > div > a { flex: 1 1 auto; padding-inline: 0.75rem; white-space: nowrap; }
+}
+@media (max-height: 500px) and (max-width: 1023px) {
+  #hero-heading { font-size: 32px; }
+  #hero-heading + p { font-size: 1rem; }
+  #hero-heading + p + div > div > a { flex: none; padding-inline: 1.25rem; }
+}
