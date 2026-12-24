@@ -145,13 +145,23 @@
 @media (min-width: 1024px) {
   .site-nav { right: max(2.5rem, calc((100% - 1160px) / 2 + 2.5rem)); }
 }
-/* Phones: every section in one strip. The open item's label unfolds while the strip slides it to the middle;
-   items near the ends fade out under the glass edge. */
+/* Phones: every section in one strip across the bar. The open item's label unfolds and the others make room;
+   only when they can't all fit does the strip slide, with items at the ends fading under the glass edge. */
 .site-nav-strip-viewport {
-  width: min(calc(100vw - 118px), 340px);
+  width: min(calc(100vw - 118px), 560px);
   touch-action: pan-y;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
-  mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+}
+.site-nav-strip-viewport[data-cut="both"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+}
+.site-nav-strip-viewport[data-cut="start"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 24px);
+  mask-image: linear-gradient(to right, transparent, #000 24px);
+}
+.site-nav-strip-viewport[data-cut="end"] {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 24px);
+  mask-image: linear-gradient(to left, transparent, #000 24px);
 }
 .site-nav-strip-track,
 .site-nav-strip-label {

@@ -28,6 +28,8 @@ const SECTION_ICONS = {
 // rest fold down to icons either side of it.
 const STRIP_ITEMS = NAV_ITEMS;
 const STRIP_ICON_WIDTH = 40;
+// How much of the next item stays in view when the strip has to slide
+const STRIP_PEEK = 28;
 
 // Darker greys than the rest of the page: the bar floats over everything.
 const STRIP_ITEM_ACTIVE = 'bg-black/10 text-ink dark:bg-white/15';
@@ -62,6 +64,8 @@ const SectionStrip = ({ active, goTo }) => {
     const labelRefs = useRef({});
     const swipeRef = useRef(null);
     const [offset, setOffset] = useState(0);
+    // Which edges have items cut off under them: none, start, end or both
+    const [cutEdges, setCutEdges] = useState(null);
     const index = Math.max(0, STRIP_ITEMS.findIndex((item) => item.id === active));
 
     // A sideways swipe steps to the section either side, for the ones that have slid out of sight.
@@ -79,21 +83,31 @@ const SectionStrip = ({ active, goTo }) => {
     };
 
     useLayoutEffect(() => {
-        const centre = () => {
+        // When every item fits, they share the bar's whole width and nothing moves. When they don't, the strip
+        // slides only as far as it takes to show the open item and a peek of the next one, never past its ends.
+        const fit = () => {
             const viewport = viewportRef.current;
             if (!viewport) return;
             const width = viewport.clientWidth;
             const openWidth = STRIP_ICON_WIDTH + (labelRefs.current[STRIP_ITEMS[index].id]?.scrollWidth ?? 0);
             const trackWidth = (STRIP_ITEMS.length - 1) * STRIP_ICON_WIDTH + openWidth;
-            // When everything fits, the whole strip sits in the middle. When it doesn't, the open item does, but
-            // the strip never slides past its ends, so the first and last sections stay in reach.
-            if (trackWidth <= width) setOffset((width - trackWidth) / 2);
-            else setOffset(Math.min(0, Math.max(width - trackWidth, width / 2 - (index * STRIP_ICON_WIDTH + openWidth / 2))));
+            if (trackWidth <= width) {
+                setOffset(0);
+                setCutEdges(null);
+                return;
+            }
+            const openRight = index * STRIP_ICON_WIDTH + openWidth;
+            const peek = index < STRIP_ITEMS.length - 1 ? STRIP_PEEK : 0;
+            const next = Math.min(0, Math.max(width - trackWidth, width - openRight - peek));
+            const start = next < 0;
+            const end = next + trackWidth > width;
+            setOffset(next);
+            setCutEdges(start && end ? 'both' : start ? 'start' : 'end');
         };
-        centre();
-        document.fonts?.ready.then(centre);
-        window.addEventListener('resize', centre);
-        return () => window.removeEventListener('resize', centre);
+        fit();
+        document.fonts?.ready.then(fit);
+        window.addEventListener('resize', fit);
+        return () => window.removeEventListener('resize', fit);
     }, [index]);
 
     return (
@@ -101,15 +115,16 @@ const SectionStrip = ({ active, goTo }) => {
             <div
                 ref={viewportRef}
                 className="site-nav-strip-viewport h-10 overflow-hidden rounded-full"
+                data-cut={cutEdges || undefined}
                 onPointerDown={startSwipe}
                 onPointerUp={endSwipe}
                 onPointerCancel={() => { swipeRef.current = null; }}
             >
-                <ul className="site-nav-strip-track flex h-full" style={{ transform: `translateX(${offset}px)` }}>
+                <ul className="site-nav-strip-track flex h-full min-w-full" style={{ transform: `translateX(${offset}px)` }}>
                     {STRIP_ITEMS.map((item) => {
                         const isActive = item.id === STRIP_ITEMS[index].id;
                         return (
-                            <li key={item.id} className="flex shrink-0">
+                            <li key={item.id} className="flex shrink-0 grow">
                                 <a
                                     href={`#${item.id}`}
                                     aria-current={isActive ? 'true' : undefined}
@@ -120,7 +135,7 @@ const SectionStrip = ({ active, goTo }) => {
                                         if (!swipeRef.current?.swiped) goTo(item.id);
                                         swipeRef.current = null;
                                     }}
-                                    className={`site-nav-strip-item flex h-10 items-center rounded-full ${
+                                    className={`site-nav-strip-item flex h-10 w-full items-center justify-center rounded-full ${
                                         isActive ? STRIP_ITEM_ACTIVE : 'text-muted hover:text-ink'
                                     }`}
                                 >
