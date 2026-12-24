@@ -1,17 +1,17 @@
 import React from 'react';
 import { SkillList, EducationList } from './Skills';
+import Typewriter from './Typewriter';
 import { RESUME_URL, GITHUB_URL, LINKEDIN_URL } from '../data/links';
 
+const SUBTITLE = ['Backend developer', 'Java, Spring\u00A0Boot, MySQL'];
+
 const Sidebar = () => (
-    <aside className="flex flex-col gap-8 lg:w-[340px] lg:shrink-0 lg:gap-10">
-        <div className="flex flex-col gap-3">
-            <h1 className="text-[34px] font-semibold leading-[1.1] tracking-[-0.02em] lg:text-4xl">Chandan Pathak</h1>
-            <p className="text-base text-body lg:text-[17px]">
-                <span className="block">Backend developer</span>
-                <span className="block">Java, Spring Boot, MySQL</span>
-            </p>
+    <aside className="flex flex-col gap-8 lg:w-[340px] lg:shrink-0 lg:gap-10 xl:w-[400px]">
+        <div className="flex flex-col gap-3 lg:gap-4">
+            <h1 className="text-[36px] font-semibold leading-[1.05] tracking-[-0.025em] lg:text-[40px] xl:text-[48px]">Chandan Pathak</h1>
+            <Typewriter lines={SUBTITLE} className="text-[17px] leading-[1.45] text-body lg:text-xl" />
         </div>
-        <div className="flex flex-col gap-2.5">
+        <div className="flex max-w-[340px] flex-col gap-2.5">
             <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="btn-primary">
                 Download résumé
             </a>

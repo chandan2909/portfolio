@@ -1,6 +1,7 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import SiteLogo from './components/SiteLogo';
 import Sidebar from './components/Sidebar';
 import Profile from './components/Profile';
 import Experience from './components/Experience';
@@ -15,6 +16,7 @@ function Portfolio() {
                 Skip to content
             </a>
             {/* A liquid glass bar: at the top on desktop, at the bottom on phones */}
+            <SiteLogo />
             <Navbar />
             <main id="main" className="mx-auto max-w-site px-5 pb-20 pt-10 md:px-10 lg:pb-24 lg:pt-[120px]">
                 {/* A one-page CV: name, links, skills and education in the sidebar; the rest in the main column,

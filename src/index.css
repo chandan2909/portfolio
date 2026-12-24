@@ -115,20 +115,23 @@
   --glass-bar-bg: rgba(31, 30, 28, 0.82);
   --glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
 }
-.site-nav {
+.site-nav,
+.site-logo {
   --lg-glass: var(--glass-bar-bg);
   --lg-blur: 24px;
   --lg-foreground: var(--ink);
   --lg-muted: var(--muted);
 }
 .site-nav .lg-glass,
-.site-nav .lg-glass[data-rim] {
+.site-nav .lg-glass[data-rim],
+.site-logo .lg-glass {
   box-shadow: var(--glass-shadow);
 }
 /* Plain blur at rest: Glisse's displacement filter halved the frame rate (144 to 70fps), for a bend
    that a 24px blur hides anyway. The lens still refracts while a tab is pressed or dragged. */
 .site-nav > .lg-glass,
-.site-nav .lg-tab-bar-glass {
+.site-nav .lg-tab-bar-glass,
+.site-logo .lg-glass {
   -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.5);
   backdrop-filter: blur(var(--lg-blur)) saturate(1.5);
 }
@@ -144,6 +147,27 @@
 /* Desktop: the bar sits at the top, its right end on the content column's right edge */
 @media (min-width: 1024px) {
   .site-nav { right: max(2.5rem, calc((100% - 1160px) / 2 + 2.5rem)); }
+  .site-logo { left: max(2.5rem, calc((100% - 1160px) / 2 + 2.5rem)); }
+}
+.site-logo-glass { width: var(--site-bar-height, 48px); height: var(--site-bar-height, 48px); }
+
+/* The typewriter's caret */
+.typewriter-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--ink);
+  animation: typewriter-blink 1.1s step-end infinite;
+}
+@keyframes typewriter-blink { 50% { opacity: 0; } }
+
+/* Theme switch: the new theme is revealed by a circle from the toggle (set up in ThemeToggle) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 /* Phones: every section in one strip across the bar. The open item's label unfolds and the others make room;
    only when they can't all fit does the strip slide, with items at the ends fading under the glass edge. */
@@ -182,11 +206,12 @@
   grid-template-columns: 1fr;
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .site-nav { --lg-glass: var(--page); }
+  .site-nav, .site-logo { --lg-glass: var(--page); }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .site-nav { --lg-glass: var(--page); }
-  .site-nav .lg-glass {
+  .site-nav, .site-logo { --lg-glass: var(--page); }
+  .site-nav .lg-glass,
+  .site-logo .lg-glass {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }

@@ -6,11 +6,28 @@ import { useDarkMode } from '../hooks/useDarkMode';
 const ThemeToggle = ({ className = '', bare = false }) => {
     const isDark = useDarkMode();
 
-    const toggleTheme = () => {
+    const toggleTheme = (e) => {
         const next = !document.documentElement.classList.contains('dark');
-        document.documentElement.classList.toggle('dark', next);
-        localStorage.setItem('theme', next ? 'dark' : 'light');
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next ? '#151514' : '#FAFAF9');
+        const apply = () => {
+            document.documentElement.classList.toggle('dark', next);
+            localStorage.setItem('theme', next ? 'dark' : 'light');
+            document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next ? '#151514' : '#FAFAF9');
+        };
+        if (!document.startViewTransition || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+            apply();
+            return;
+        }
+        // The new theme spreads out from the button in a growing circle
+        const box = e.currentTarget.getBoundingClientRect();
+        const x = box.left + box.width / 2;
+        const y = box.top + box.height / 2;
+        const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+        document.startViewTransition(apply).ready.then(() => {
+            document.documentElement.animate(
+                { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+                { duration: 650, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' },
+            );
+        });
     };
 
     return (
