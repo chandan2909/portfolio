@@ -4,11 +4,11 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/assets/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Apply the saved or system theme before first paint so dark-mode visitors don't see a light flash -->
+    <!-- Dark unless the visitor chose light, applied before first paint so there is no flash -->
     <script>
       try {
         var savedTheme = localStorage.getItem('theme');
-        if (savedTheme === 'dark' || (!savedTheme && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        if (savedTheme !== 'light') {
           document.documentElement.classList.add('dark');
         }
       } catch (e) {}
@@ -43,8 +43,7 @@
     <meta name="twitter:description" content="MCA graduate and software development intern building REST APIs and backends with Java, Spring Boot and MySQL." />
     <meta name="twitter:image" content="https://chandanpathak.me/assets/portfolio-screenshot.png" />
 
-    <meta name="theme-color" content="#151514" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151514" />
 
     <!-- JSON-LD Structured Data — Person -->
     <script type="application/ld+json">

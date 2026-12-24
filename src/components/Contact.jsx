@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import Section from './Section';
-import { GITHUB_URL, LINKEDIN_URL, RESUME_URL } from './Hero';
 
 const EMPTY_FORM = { name: '', email: '', message: '' };
 
@@ -43,22 +42,11 @@ const Contact = () => {
     };
 
     return (
-        <Section id="contact" label="Contact" labelOffset="md:pt-[11px]" className="flex flex-col gap-10 lg:flex-row lg:gap-14">
-            <div className="lg:w-[38%] lg:shrink-0">
-                <p className="text-[22px] font-semibold leading-[1.3] tracking-[-0.01em] md:text-[26px] md:tracking-[-0.015em]">
-                    Hiring for a backend role? I'd like to hear about it.
-                </p>
-                <p className="mt-4 text-[15px] leading-[1.65] text-body">
-                    Send a message here, or reach me on LinkedIn. I'll get back to you as soon as I can.
-                </p>
-                <ul className="mt-3 flex flex-col text-[15px]">
-                    <li><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-[44px] items-center">LinkedIn ↗</a></li>
-                    <li><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-[44px] items-center">GitHub ↗</a></li>
-                    <li><a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-[44px] items-center">Résumé (PDF) ↗</a></li>
-                </ul>
-            </div>
-
-            <div className="min-w-0 flex-1">
+        <Section id="contact" label="Contact" className="flex flex-col gap-6">
+            <p className="max-w-[560px] text-[15px] leading-[1.65] text-body">
+                Hiring for a backend role? Send a message and I'll reply by email.
+            </p>
+            <div>
                 {status === 'success' ? (
                     <div role="status" className="rounded-md border border-line bg-field p-6">
                         <p className="font-semibold">Message sent</p>

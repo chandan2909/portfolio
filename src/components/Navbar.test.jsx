@@ -3,12 +3,6 @@ import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import { render, screen, fireEvent, within, act } from '@testing-library/react';
 import Navbar, { currentSection } from './Navbar';
 
-const openMenu = () => {
-    const trigger = screen.getByRole('button', { name: 'About' });
-    fireEvent.click(trigger);
-    return trigger;
-};
-
 const nav = () => within(screen.getByRole('navigation', { name: 'Main navigation' }));
 
 // The test setup reports a phone-sized screen; the desktop bar needs the media query to match.
@@ -23,79 +17,6 @@ const useDesktop = () => {
     });
 };
 
-describe('Navbar About menu', () => {
-    useDesktop();
-
-    it('is closed until the About button is clicked', () => {
-        render(<Navbar />);
-        expect(screen.queryByRole('link', { name: 'Education' })).toBeNull();
-
-        const trigger = openMenu();
-        expect(trigger).toHaveAttribute('aria-expanded', 'true');
-
-        ['About me', 'Experience', 'Skills', 'Education'].forEach((name) => {
-            expect(nav().getByRole('link', { name })).toBeInTheDocument();
-        });
-    });
-
-    it('stays open when the browser click that Glisse cancels arrives after its own', () => {
-        render(<Navbar />);
-        const trigger = openMenu();
-
-        // Cancelled on the way down, as Glisse does for the second click of a press.
-        const cancel = (e) => e.preventDefault();
-        document.addEventListener('click', cancel, true);
-        fireEvent.click(trigger);
-        document.removeEventListener('click', cancel, true);
-
-        expect(trigger).toHaveAttribute('aria-expanded', 'true');
-    });
-
-    it('scrolls to the section and closes when a link is chosen', () => {
-        const section = document.createElement('section');
-        section.id = 'education';
-        section.scrollIntoView = vi.fn();
-        document.body.appendChild(section);
-
-        render(<Navbar />);
-        openMenu();
-        fireEvent.click(nav().getByRole('link', { name: 'Education' }));
-
-        expect(section.scrollIntoView).toHaveBeenCalled();
-        expect(screen.queryByRole('link', { name: 'Education' })).toBeNull();
-        section.remove();
-    });
-
-    it('moves Tab from About into the menu, and from the last link on to the next tab', () => {
-        render(<Navbar />);
-        const trigger = openMenu();
-        trigger.focus();
-
-        fireEvent.keyDown(trigger, { key: 'Tab' });
-        expect(nav().getByRole('link', { name: 'About me' })).toHaveFocus();
-
-        fireEvent.keyDown(document.activeElement, { key: 'Tab', shiftKey: true });
-        expect(trigger).toHaveFocus();
-
-        const last = nav().getByRole('link', { name: 'Education' });
-        last.focus();
-        fireEvent.keyDown(last, { key: 'Tab' });
-        expect(nav().getByRole('link', { name: 'Projects' })).toHaveFocus();
-    });
-
-    it('closes on Escape and on a click outside the nav', () => {
-        render(<Navbar />);
-
-        openMenu();
-        fireEvent.keyDown(document, { key: 'Escape' });
-        expect(screen.queryByRole('link', { name: 'Skills' })).toBeNull();
-
-        openMenu();
-        fireEvent.pointerDown(document.body);
-        expect(screen.queryByRole('link', { name: 'Skills' })).toBeNull();
-    });
-});
-
 describe('Navbar tabs', () => {
     useDesktop();
 
@@ -103,18 +24,19 @@ describe('Navbar tabs', () => {
         document.documentElement.classList.remove('dark');
     });
 
-    it('scrolls to the section when a tab is clicked, and closes an open menu', () => {
+    it('shows one tab per section, and scrolls to the section when one is clicked', () => {
         const section = document.createElement('section');
         section.id = 'contact';
         section.scrollIntoView = vi.fn();
         document.body.appendChild(section);
 
         render(<Navbar />);
-        openMenu();
+        expect(nav().getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(
+            ['#top', '#experience', '#projects', '#contact'],
+        );
         fireEvent.click(nav().getByRole('link', { name: 'Contact' }));
 
         expect(section.scrollIntoView).toHaveBeenCalled();
-        expect(screen.queryByRole('link', { name: 'Skills' })).toBeNull();
         section.remove();
     });
 
@@ -135,20 +57,19 @@ describe('Navbar section strip on phones', () => {
         render(<Navbar />);
         const links = nav().getAllByRole('link');
         expect(links.map((link) => link.getAttribute('href'))).toEqual(
-            ['#top', '#about', '#experience', '#skills', '#education', '#projects', '#contact'],
+            ['#top', '#experience', '#projects', '#contact'],
         );
-        expect(links.filter((link) => link.getAttribute('aria-current'))).toEqual([nav().getByRole('link', { name: 'Home' })]);
-        expect(screen.queryByRole('button', { name: 'About' })).toBeNull();
+        expect(links.filter((link) => link.getAttribute('aria-current'))).toEqual([nav().getByRole('link', { name: 'Profile' })]);
     });
 
     it('scrolls to a section and marks it when tapped', () => {
         const section = document.createElement('section');
-        section.id = 'education';
+        section.id = 'projects';
         section.scrollIntoView = vi.fn();
         document.body.appendChild(section);
 
         render(<Navbar />);
-        const link = nav().getByRole('link', { name: 'Education' });
+        const link = nav().getByRole('link', { name: 'Projects' });
         fireEvent.click(link);
 
         expect(section.scrollIntoView).toHaveBeenCalled();
@@ -177,7 +98,7 @@ describe('Navbar section tracking', () => {
 
     it('picks Home at the top, even when the next section is already in view', () => {
         addSection('top', 72);
-        addSection('about', 300);
+        addSection('experience', 300);
         setScroll({ y: 0, height: 1900 });
         expect(currentSection()).toBe('top');
     });
@@ -190,9 +111,9 @@ describe('Navbar section tracking', () => {
     });
 
     it('picks the section that has passed the line in between, even on a tall screen', () => {
-        addSection('about', 80);
-        addSection('experience', 500);
+        addSection('experience', 80);
+        addSection('projects', 500);
         setScroll({ y: 900, height: 2100 });
-        expect(currentSection()).toBe('about');
+        expect(currentSection()).toBe('experience');
     });
 });

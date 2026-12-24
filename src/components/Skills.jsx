@@ -1,39 +1,36 @@
 import React from 'react';
-import Section from './Section';
 import { SKILL_GROUPS, EDUCATION } from '../data/skills';
 
-const Skills = () => (
-    <>
-        <Section id="skills" label="Skills" labelOffset="md:pt-[3px]">
-            <dl className="grid grid-cols-1 gap-x-10 gap-y-6 text-[15px] leading-relaxed sm:grid-cols-2">
-                {SKILL_GROUPS.map(({ category, skills }) => (
-                    <div key={category}>
-                        <dt className="font-semibold">{category}</dt>
-                        <dd className="mt-1 text-body">{skills.join(', ')}</dd>
-                    </div>
-                ))}
-            </dl>
-        </Section>
-
-        <Section id="education" label="Education" labelOffset="md:pt-[2px]">
-            <ul className="text-[15px]">
-                {EDUCATION.map((item) => (
-                    <li key={item.degree} className="flex flex-col-reverse gap-1.5 border-b border-line py-4 first:pt-0 last:border-b-0 last:pb-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                        <div>
-                            <p className="font-semibold">{item.degree}</p>
-                            <p className="text-muted">
-                                {item.school}
-                                {/* On phones the grade gets its own line, so a long school name never splits from it */}
-                                <span className="hidden sm:inline"> · </span>
-                                <span className="block sm:inline">{item.result}</span>
-                            </p>
-                        </div>
-                        {item.years && <p className="shrink-0 font-mono text-xs text-faint md:text-[13px]">{item.years}</p>}
-                    </li>
-                ))}
-            </ul>
-        </Section>
-    </>
+const Label = ({ children }) => (
+    <h2 className="font-mono text-xs uppercase tracking-[0.08em] text-muted">{children}</h2>
 );
 
-export default Skills;
+// Skills and education sit in the sidebar on wide screens and under Experience on phones; the page shows one
+// copy at a time, so each takes a className that hides it where the other is shown.
+export const SkillList = ({ className = '' }) => (
+    <div className={`flex-col gap-3.5 ${className}`}>
+        <Label>Skills</Label>
+        <dl className="flex flex-col gap-3 text-sm leading-[1.55]">
+            {SKILL_GROUPS.map(({ category, skills }) => (
+                <div key={category}>
+                    <dt className="text-muted">{category}</dt>
+                    <dd>{skills.join(', ')}</dd>
+                </div>
+            ))}
+        </dl>
+    </div>
+);
+
+export const EducationList = ({ className = '' }) => (
+    <div className={`flex-col gap-3.5 ${className}`}>
+        <Label>Education</Label>
+        <ul className="flex flex-col gap-3.5 text-sm leading-normal">
+            {EDUCATION.map((item) => (
+                <li key={item.degree}>
+                    <p className="font-semibold">{item.degree}</p>
+                    <p className="text-muted">{[item.school, item.years?.replace(/ /g, '\u00A0'), item.result].filter(Boolean).join('\u00A0· ')}</p>
+                </li>
+            ))}
+        </ul>
+    </div>
+);

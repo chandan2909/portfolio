@@ -23,7 +23,7 @@ export default {
                 mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
             },
             maxWidth: {
-                site: '1040px',
+                site: '1160px',
             },
         },
     },

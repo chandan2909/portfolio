@@ -1,10 +1,10 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
+import Sidebar from './components/Sidebar';
+import Profile from './components/Profile';
+import Experience from './components/Experience';
 import Projects from './components/Projects';
-import Skills from './components/Skills';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
@@ -14,21 +14,20 @@ function Portfolio() {
             <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-page">
                 Skip to content
             </a>
-            {/* The navigation floats over the page as a liquid glass bar: at the top on desktop, at the bottom on phones */}
+            {/* A liquid glass bar: at the top on desktop, at the bottom on phones */}
             <Navbar />
-            {/* Same width and padding as the page below, and as tall as the glass bar, so the name lines up with both */}
-            <div className="mx-auto max-w-site px-5 md:px-10">
-                <div className="mt-4 flex h-10 items-center lg:mt-6 lg:h-12">
-                    <a href="#top" className="text-[15px] font-semibold text-ink">Chandan Pathak</a>
+            <main id="main" className="mx-auto max-w-site px-5 pb-20 pt-10 md:px-10 lg:pb-24 lg:pt-[120px]">
+                {/* A one-page CV: name, links, skills and education in the sidebar; the rest in the main column,
+                    in the same order as the navigation so the selected tab never jumps back */}
+                <div id="top" className="flex flex-col gap-14 lg:flex-row lg:items-start lg:gap-16">
+                    <Sidebar />
+                    <div className="flex min-w-0 flex-1 flex-col gap-14">
+                        <Profile />
+                        <Experience />
+                        <Projects />
+                        <Contact />
+                    </div>
                 </div>
-            </div>
-            <main id="main" className="mx-auto max-w-site px-5 md:px-10">
-                <Hero />
-                {/* Same order as the navigation: About's menu covers About, Experience, Skills and Education */}
-                <About />
-                <Skills />
-                <Projects />
-                <Contact />
             </main>
             <Footer />
         </>

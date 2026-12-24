@@ -1,7 +1,7 @@
 import React from 'react';
 import { useDarkMode } from '../hooks/useDarkMode';
 
-// The saved or system theme is applied by the inline script in index.html, before first paint.
+// The theme (dark unless the visitor chose light) is applied by the inline script in index.html, before first paint.
 // bare: a round icon button with no border, for inside the glass navigation bar.
 const ThemeToggle = ({ className = '', bare = false }) => {
     const isDark = useDarkMode();
@@ -10,6 +10,7 @@ const ThemeToggle = ({ className = '', bare = false }) => {
         const next = !document.documentElement.classList.contains('dark');
         document.documentElement.classList.toggle('dark', next);
         localStorage.setItem('theme', next ? 'dark' : 'light');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next ? '#151514' : '#FAFAF9');
     };
 
     return (

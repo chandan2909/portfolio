@@ -104,45 +104,22 @@
   }
 }
 
+/* ─── Liquid glass navigation (Glisse) ─────────────────
+   Keeps the library's motion and refraction, with this site's type and colours. The stronger blur and fill
+   matter: page text passes behind the bar, and Glisse's 3px blur leaves it readable through the labels. */
 :root {
   --glass-bar-bg: rgba(250, 250, 249, 0.82);
-  --glass-menu-bg: rgba(250, 250, 249, 0.9);
   --glass-shadow: 0 8px 28px rgba(28, 27, 25, 0.12);
 }
 .dark {
   --glass-bar-bg: rgba(31, 30, 28, 0.82);
-  --glass-menu-bg: rgba(31, 30, 28, 0.9);
   --glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
 }
-
-/* The About menu that opens from the bar: frosted, to match it */
-.glass-menu {
-  background-color: var(--glass-menu-bg);
-  -webkit-backdrop-filter: blur(24px) saturate(1.5);
-  backdrop-filter: blur(24px) saturate(1.5);
-  border: 1px solid var(--line);
-  box-shadow: var(--glass-shadow);
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass-menu { background-color: var(--page); }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .glass-menu {
-    background-color: var(--page);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-
-/* ─── Liquid glass navigation (Glisse) ─────────────────
-   Keeps the library's motion and refraction, with this site's type and colours. The stronger blur and fill
-   matter: page text passes behind the bar, and Glisse's 3px blur leaves it readable through the labels. */
 .site-nav {
   --lg-glass: var(--glass-bar-bg);
   --lg-blur: 24px;
   --lg-foreground: var(--ink);
   --lg-muted: var(--muted);
-  --nav-tab-width: 104px;
 }
 .site-nav .lg-glass,
 .site-nav .lg-glass[data-rim] {
@@ -156,7 +133,7 @@
   backdrop-filter: blur(var(--lg-blur)) saturate(1.5);
 }
 .site-nav .lg-tab-bar {
-  --lg-tab-width: var(--nav-tab-width);
+  --lg-tab-width: 104px;
   --lg-tab-selected: var(--lg-foreground);
   --lg-tab-height: 40px;
 }
@@ -164,21 +141,9 @@
   font-size: 14px;
   font-weight: 500;
 }
-/* Lines the About menu up with the About tab, second in the bar after its 4px inset */
-.site-nav-menu {
-  left: calc(4px + var(--nav-tab-width));
-}
-/* The About menu slides down from the About tab like an accordion. The clip reaches past the panel when open so
-   its shadow shows. */
-.site-nav-menu {
-  clip-path: inset(-40px -40px 100% -40px round 16px);
-  visibility: hidden;
-  transition: clip-path 280ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 280ms;
-}
-.site-nav-menu[data-open] {
-  clip-path: inset(-40px round 16px);
-  visibility: visible;
-  transition: clip-path 280ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s;
+/* Desktop: the bar sits at the top, its right end on the content column's right edge */
+@media (min-width: 1024px) {
+  .site-nav { right: max(2.5rem, calc((100% - 1160px) / 2 + 2.5rem)); }
 }
 /* Phones: every section in one strip. The open item's label unfolds while the strip slides it to the middle;
    items near the ends fade out under the glass edge. */
@@ -207,68 +172,6 @@
   grid-template-columns: 1fr;
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass-menu { background-color: var(--page); }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .glass-menu {
-    background-color: var(--page);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-
-/* ─── Liquid glass navigation (Glisse) ─────────────────
-   Keeps the library's motion and refraction, with this site's type and colours. The stronger blur and fill
-   matter: page text passes behind the bar, and Glisse's 3px blur leaves it readable through the labels. */
-.site-nav {
-  --lg-glass: var(--glass-bar-bg);
-  --lg-blur: 24px;
-  --lg-foreground: var(--ink);
-  --lg-muted: var(--muted);
-  --nav-tab-width: 104px;
-}
-.site-nav .lg-glass,
-.site-nav .lg-glass[data-rim] {
-  box-shadow: var(--glass-shadow);
-}
-/* Plain blur at rest: Glisse's displacement filter halved the frame rate (144 to 70fps), for a bend
-   that a 24px blur hides anyway. The lens still refracts while a tab is pressed or dragged. */
-.site-nav > .lg-glass,
-.site-nav .lg-tab-bar-glass {
-  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.5);
-  backdrop-filter: blur(var(--lg-blur)) saturate(1.5);
-}
-.site-nav .lg-tab-bar {
-  --lg-tab-width: var(--nav-tab-width);
-  --lg-tab-selected: var(--lg-foreground);
-  --lg-tab-height: 40px;
-}
-.site-nav .lg-tab-bar :is(.lg-tab, .lg-tab-copy) {
-  font-size: 14px;
-  font-weight: 500;
-}
-/* Lines the About menu up with the About tab, second in the bar after its 4px inset */
-.site-nav-menu {
-  left: calc(4px + var(--nav-tab-width));
-}
-/* The About menu slides open from the About tab like an accordion: down from the top bar on desktop, up from
-   the bottom bar on phones. The clip reaches past the panel when open so its shadow shows. */
-.site-nav-menu {
-  clip-path: inset(100% -40px -40px -40px round 16px);
-  visibility: hidden;
-  transition: clip-path 280ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 280ms;
-}
-.site-nav-menu[data-open] {
-  clip-path: inset(-40px round 16px);
-  visibility: visible;
-  transition: clip-path 280ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s;
-}
-@media (min-width: 1024px) {
-  .site-nav-menu:not([data-open]) {
-    clip-path: inset(-40px -40px 100% -40px round 16px);
-  }
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .site-nav { --lg-glass: var(--page); }
 }
 @media (prefers-reduced-transparency: reduce) {
@@ -277,20 +180,4 @@
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-}
-
-
-/* Short screens (small phones, phones on their side): a tighter hero, so both buttons show above the bottom bar. */
-@media (max-height: 600px) and (max-width: 1023px) {
-  #top { padding-top: 1rem; }
-  #hero-heading + p { margin-top: 0.75rem; }
-  #hero-heading + p + div { margin-top: 1.25rem; }
-  /* Side by side instead of stacked */
-  #hero-heading + p + div > div { flex-direction: row; }
-  #hero-heading + p + div > div > a { flex: 1 1 auto; padding-inline: 0.75rem; white-space: nowrap; }
-}
-@media (max-height: 500px) and (max-width: 1023px) {
-  #hero-heading { font-size: 32px; }
-  #hero-heading + p { font-size: 1rem; }
-  #hero-heading + p + div > div > a { flex: none; padding-inline: 1.25rem; }
 }

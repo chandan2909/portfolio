@@ -5,23 +5,14 @@ import Projects from './Projects';
 import { PROJECTS } from '../data/projects';
 
 describe('Projects component', () => {
-    it('shows each featured project with its screenshot', () => {
+    it('shows every project with a link to each of its repos or sites', () => {
         render(<Projects />);
 
-        const featured = PROJECTS.filter((project) => project.featured);
-        expect(featured.length).toBeGreaterThan(0);
-        featured.forEach((project) => {
-            expect(screen.getByRole('heading', { name: project.title })).toBeInTheDocument();
-            expect(screen.getByAltText(`${project.title} screenshot`)).toHaveAttribute('src', project.image);
-        });
-    });
-
-    it('lists the other projects on one line each, without screenshots', () => {
-        render(<Projects />);
-
-        PROJECTS.filter((project) => !project.featured).forEach((project) => {
-            expect(screen.getByRole('link', { name: `${project.title}: ${project.links[0].label}` })).toHaveAttribute('href', project.links[0].href);
-            expect(screen.queryByAltText(`${project.title} screenshot`)).toBeNull();
+        PROJECTS.forEach((project) => {
+            expect(screen.getByText(project.title)).toBeInTheDocument();
+            project.links.forEach((link) => {
+                expect(screen.getByRole('link', { name: `${link.label}: ${project.title}` })).toHaveAttribute('href', link.href);
+            });
         });
     });
 

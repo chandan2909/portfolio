@@ -1,5 +1,5 @@
 import React from 'react';
-import { GITHUB_URL, LINKEDIN_URL } from './Hero';
+import { GITHUB_URL, LINKEDIN_URL } from '../data/links';
 
 const Footer = () => (
     <footer className="border-t border-line">
